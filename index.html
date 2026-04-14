@@ -1,0 +1,2657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trase OS — Final Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=DM+Mono:wght@400;500:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f8fc;
+  --bg-2:#eef4fb;
+  --panel:#ffffff;
+  --panel-2:#f8fbff;
+  --line:#dbe6f2;
+  --line-2:#bfd0e2;
+  --text:#13253d;
+  --text-soft:#50627d;
+  --muted:#7487a1;
+  --teal:#4a6cf7;
+  --teal-soft:#eef3ff;
+  --blue:#4a83f0;
+  --blue-soft:#edf3ff;
+  --amber:#7ea6c9;
+  --amber-soft:#eef5fb;
+  --violet:#8da7bf;
+  --violet-soft:#f3f7fa;
+  --green:#16a34a;
+  --green-soft:#eaf9ef;
+  --red:#df4b68;
+  --red-soft:#fff0f4;
+  --shadow:0 18px 50px rgba(19,37,61,.08);
+  --shadow-sm:0 8px 24px rgba(19,37,61,.06);
+  --r:14px;
+  --r-lg:24px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:'Inter',system-ui,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(30,166,154,.06), transparent 20%),
+    radial-gradient(circle at top right, rgba(74,131,240,.07), transparent 22%),
+    linear-gradient(180deg,#fbfdff 0%,#f4f8fd 100%);
+}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+.serif{font-family:'Cormorant Garamond',serif}
+.mono{font-family:'DM Mono',monospace}
+
+nav{
+  position:sticky; top:0; z-index:1000;
+  display:flex; justify-content:space-between; align-items:center; gap:16px;
+  padding:14px 28px;
+  background:rgba(255,255,255,.86);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(191,208,226,.65);
+}
+.nav-left{display:flex;align-items:center;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#4a6cf7,#6f8cff); color:#fff; font-weight:800;
+  box-shadow:0 12px 28px rgba(30,166,154,.22);
+}
+.nav-links{display:flex;gap:6px;flex-wrap:wrap}
+.nav-links a{
+  padding:7px 11px;border-radius:10px;color:var(--muted);font-size:12px;font-weight:700;
+  transition:.18s ease;
+}
+.nav-links a:hover{background:var(--bg-2);color:var(--text)}
+.nav-cta{
+  background:linear-gradient(135deg,#4a6cf7,#6f8cff);
+  color:#fff !important;
+  box-shadow:0 12px 24px rgba(30,166,154,.18);
+}
+.page-section{display:none}
+.page-section.active{display:block}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+
+.hero{padding:52px 0 28px}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:28px;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;
+  background:var(--teal-soft);color:var(--teal);border:1px solid #c9eeea;
+  font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+}
+.eyebrow:before{
+  content:'';width:8px;height:8px;border-radius:50%;background:var(--teal);
+  box-shadow:0 0 0 0 rgba(30,166,154,.3);animation:pulse 1.8s infinite;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(30,166,154,.3)}
+  100%{box-shadow:0 0 0 12px rgba(30,166,154,0)}
+}
+.hero h1{margin:16px 0 14px;font-size:clamp(26px,3.2vw,42px);line-height:1.08;letter-spacing:-1.2px}
+.hero h1 em{color:#4f6f96;font-style:italic;font-weight:600}
+.hero p{color:var(--text-soft);font-size:15px;line-height:1.7;max-width:680px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{
+  display:inline-flex;align-items:center;gap:7px;
+  border:1px solid var(--line);border-radius:11px;padding:10px 16px;cursor:pointer;
+  background:var(--panel);color:var(--text);font-weight:700;font-size:13px;transition:.18s ease;
+  box-shadow:var(--shadow-sm);
+}
+.btn:hover{transform:translateY(-1px);border-color:var(--line-2)}
+.btn.primary{background:linear-gradient(135deg,#4a6cf7,#6f8cff);border-color:transparent;color:#fff}
+.btn.amber{background:linear-gradient(135deg,var(--amber),#7ea6c9);border-color:transparent;color:#fff}
+.btn.ghost{background:transparent;box-shadow:none}
+.hero-visual{
+  background:linear-gradient(180deg,#ffffff 0%,#f8fbff 100%);
+  border:1px solid var(--line);border-radius:28px;padding:22px;box-shadow:var(--shadow);
+}
+.visual-stack{display:grid;gap:14px}
+.visual-card{
+  background:linear-gradient(180deg,#fff 0%,#fbfdff 100%);
+  border:1px solid var(--line);border-radius:18px;padding:16px;
+}
+.visual-card h4{margin:0 0 6px;font-size:13px}
+.visual-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}
+.metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.metric{padding:14px;border-radius:16px;background:var(--panel-2);border:1px solid var(--line)}
+.metric strong{display:block;font-size:20px;margin-bottom:3px}
+.metric span{font-size:11px;color:var(--muted)}
+
+.stats{padding:8px 0 60px}
+.stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow-sm)}
+.stat .n{font-size:22px;font-weight:700;font-family:'Cormorant Garamond',serif}
+.stat .l{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.5}
+
+.section{padding:24px 0 64px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.section-title{font-size:22px;letter-spacing:-.6px;margin:0}
+.section-sub{color:var(--muted);margin-top:6px;font-size:14px}
+
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.agent-card{
+  background:linear-gradient(180deg,#ffffff 0%,#f8fbff 100%);
+  border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);position:relative;overflow:hidden
+}
+.agent-card:before{
+  content:'';position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--teal),var(--amber))
+}
+.agent-top{display:flex;justify-content:space-between;gap:10px;margin-bottom:16px}
+.iconbox{
+  width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px;
+  background:var(--teal-soft);border:1px solid #c9eeea
+}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--text-soft)}
+.dot{width:8px;height:8px;border-radius:50%}
+.green{background:var(--green)} .amber{background:var(--amber)} .blue{background:var(--blue)}
+.agent-card h3{margin:0 0 5px;font-size:16px}
+.agent-card p{margin:0;color:var(--text-soft);font-size:13px;line-height:1.6}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.tag{
+  padding:5px 9px;border-radius:999px;font-size:11px;font-weight:700;
+  border:1px solid var(--line);background:var(--panel-2);color:var(--text-soft)
+}
+.mini-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.mini-metrics div{font-size:11px;color:var(--muted)}
+.mini-metrics strong{display:block;font-size:14px;color:var(--text)}
+.agent-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px}
+.agent-footer small{color:var(--muted)}
+
+.agent-list-card{background:linear-gradient(180deg,#ffffff 0%,#f8fbff 100%);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.search,.select{
+  background:#fff;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px 14px
+}
+.search{flex:1 1 320px}
+.select{min-width:180px}
+.agent-list{display:grid;gap:12px}
+.agent-row{
+  display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:start;
+  padding:16px;border-radius:18px;border:1px solid var(--line);background:var(--panel-2)
+}
+.agent-row .iconbox{width:42px;height:42px;font-size:20px;border-radius:12px}
+.agent-row h4{margin:0 0 4px;font-size:14px}
+.agent-row p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.row-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:700;
+  background:#fff;border:1px solid var(--line);color:var(--text-soft)
+}
+
+.case-grid{display:grid;gap:22px}
+.case-hero{
+  background:linear-gradient(180deg,#ffffff 0%,#f8fbff 100%);
+  border:1px solid #d8e6f3;border-radius:26px;padding:26px;box-shadow:var(--shadow)
+}
+.case-head{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.case-body{display:grid;grid-template-columns:280px 1fr;gap:24px;align-items:start}
+.case-profile{
+  background:var(--panel-2);border:1px solid var(--line);border-radius:20px;padding:18px;
+}
+.case-profile .avatar{
+  width:82px;height:82px;border-radius:20px;
+  background:linear-gradient(135deg,var(--amber-soft),#fff);display:grid;place-items:center;
+  font-size:32px;border:1px solid #d8e6f3;margin-bottom:14px
+}
+.quote{
+  background:#fff;border:1px solid var(--line);padding:16px;border-radius:18px;color:var(--text-soft);
+  font-style:italic;line-height:1.7;font-size:14px
+}
+.case-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.case-metric{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+.case-metric strong{display:block;font-size:17px;color:var(--amber);margin-bottom:3px}
+.case-metric span{font-size:12px;color:var(--muted)}
+
+.case-row{
+  background:linear-gradient(180deg,#ffffff 0%,#f8fbff 100%);
+  border:1px solid var(--line);border-radius:22px;padding:18px 20px;
+  display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start;box-shadow:var(--shadow-sm)
+}
+.case-row .iconbox{width:42px;height:42px;border-radius:12px;background:var(--amber-soft);border-color:#d8e6f3}
+.case-row h4{margin:0 0 5px;font-size:15px}
+.case-row p{margin:0;color:var(--text-soft);line-height:1.55}
+.case-row small{color:var(--muted)}
+
+.learning-map{
+  display:grid;grid-template-columns:1fr 80px 1fr 80px 1fr;gap:12px;align-items:center;margin-top:20px
+}
+.node{
+  background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow-sm)
+}
+.node h4{margin:0 0 6px;font-size:14px}
+.node p{margin:0;color:var(--text-soft);font-size:13px;line-height:1.6}
+.node ul{margin:10px 0 0 18px;color:var(--muted);font-size:12px;line-height:1.7}
+.flow-arrow{
+  height:2px;background:linear-gradient(90deg,var(--teal),var(--blue));position:relative
+}
+.flow-arrow:after{
+  content:'';position:absolute;right:-2px;top:-4px;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid var(--blue)
+}
+.tooling-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.tool-card{
+  background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow-sm)
+}
+.tool-card h5{margin:0 0 6px;font-size:13px}
+.tool-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}
+
+.builder-shell{display:grid;gap:28px}
+.builder-card{
+  background:linear-gradient(180deg,#ffffff 0%,#f8fbff 100%);
+  border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)
+}
+.builder-head{
+  padding:16px 20px;border-bottom:1px solid var(--line);
+  display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap
+}
+.builder-body{padding:22px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{
+  padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--muted);
+  cursor:pointer;font-size:13px;font-weight:700
+}
+.tab.active{color:var(--teal);background:var(--teal-soft);border-color:#c9eeea}
+.prompt{
+  width:100%;min-height:112px;resize:vertical;padding:16px;border-radius:16px;border:1px solid var(--line);background:#fff;color:var(--text);line-height:1.7
+}
+.prompt::placeholder{color:#aeb9c8}
+.code{
+  font-family:'DM Mono',monospace;font-size:12px;line-height:1.8;background:#f3f7fc;color:#20404f;border:1px solid var(--line);
+  border-radius:16px;padding:16px;overflow:auto;white-space:pre
+}
+.code .kw{color:#3d64d4}.code .str{color:#4d6f90}.code .cm{color:#7d8ea7}.code .fn{color:#6f42c1}
+.hints{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hint{
+  padding:6px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--muted);font-size:12px;cursor:pointer
+}
+.hint:hover{color:var(--text);border-color:#c9eeea;background:var(--teal-soft)}
+.gen-card{
+  display:none;margin-top:18px;border:1px solid #c9eeea;background:linear-gradient(180deg,var(--teal-soft),var(--blue-soft));border-radius:18px;padding:18px
+}
+.gen-card.active{display:block}
+
+.stepbar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0;margin-bottom:26px}
+.stepwrap{display:flex;align-items:center;gap:8px}
+.bubble{
+  width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line-2);color:var(--muted);font-size:13px;font-weight:700;background:#fff
+}
+.bubble.done{border-color:var(--teal);background:var(--teal);color:#fff}
+.bubble.active{border-color:var(--blue);background:var(--blue-soft);color:var(--blue)}
+.stepline{width:56px;height:2px;background:var(--line-2);margin:0 6px}
+.stepline.done{background:var(--teal)}
+.steptext{font-size:11px;color:var(--muted);font-weight:700}
+
+.two-col{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+.canvas{
+  background:linear-gradient(180deg,#ffffff 0%,#f8fbff 100%);
+  border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow)
+}
+.canvas-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+.pipeline{display:flex;align-items:stretch;gap:12px;flex-wrap:wrap;overflow:visible;padding:12px 4px 12px}
+.pipe-node{
+  flex:0 0 190px;min-height:142px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 16px 16px;text-align:center;position:relative;display:flex;flex-direction:column;justify-content:center
+}
+.pipe-node.active{border-color:#c9eeea;background:var(--teal-soft)}
+.pipe-node .remove{
+  position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;border:none;cursor:pointer;background:var(--red);color:#fff;font-weight:700
+}
+.pipe-node .iconbox{margin:0 auto 10px;width:42px;height:42px;border-radius:12px}
+.pipe-node strong{display:block;font-size:13px;margin-bottom:4px}
+.pipe-node span{font-size:10px;color:var(--muted);font-family:'DM Mono',monospace}
+.arrow{flex:0 0 32px;position:relative;align-self:center}
+.arrow:before{content:'';display:block;width:100%;height:2px;background:linear-gradient(90deg,var(--line-2),var(--teal))}
+.arrow:after{content:'';position:absolute;right:-1px;top:-4px;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid var(--teal)}
+.add-node{
+  flex:0 0 56px;height:56px;align-self:center;display:grid;place-items:center;border-radius:50%;border:2px dashed var(--line-2);
+  background:#fff;color:var(--muted);cursor:pointer;margin-left:6px
+}
+.catalog{
+  background:linear-gradient(180deg,#ffffff 0%,#f8fbff 100%);
+  border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow)
+}
+.catalog-head{
+  padding:14px 16px;background:var(--panel-2);border-bottom:1px solid var(--line);
+  display:flex;justify-content:space-between;gap:8px;align-items:center
+}
+.catalog-search{
+  width:calc(100% - 24px);margin:12px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--text)
+}
+.catalog-list{max-height:430px;overflow:auto}
+.catalog-cat{
+  padding:10px 16px 4px;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-family:'DM Mono',monospace
+}
+.catalog-item{
+  display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);cursor:pointer
+}
+.catalog-item:hover{background:var(--panel-2)}
+.catalog-item h5{margin:0 0 3px;font-size:12px}
+.catalog-item p{margin:0;font-size:11px;color:var(--muted)}
+.plus{
+  width:28px;height:28px;border-radius:50%;border:none;cursor:pointer;background:var(--teal-soft);color:var(--teal);font-size:18px
+}
+
+.connect-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.connector{
+  background:linear-gradient(180deg,#ffffff 0%,#f8fbff 100%);
+  border:1px solid var(--line);border-radius:18px;padding:16px;cursor:pointer;position:relative;box-shadow:var(--shadow-sm)
+}
+.connector.connected{border-color:#b9e9cd;background:var(--green-soft)}
+.connector.connected:after{content:'✓';position:absolute;top:10px;right:12px;color:var(--green);font-weight:800}
+.connector .iconbox{width:40px;height:40px;font-size:20px;border-radius:12px;margin-bottom:10px}
+.connector h4{margin:0 0 4px;font-size:13px}
+.connector p{margin:0;color:var(--muted);font-size:12px}
+.panel{
+  background:linear-gradient(180deg,#ffffff 0%,#f8fbff 100%);
+  border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:var(--shadow)
+}
+
+.model-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.model-card{
+  background:linear-gradient(180deg,#ffffff 0%,#f8fbff 100%);
+  border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow)
+}
+.model-card h3{margin:0 0 8px;font-size:18px}
+.job{
+  display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px
+}
+.job:last-child{border-bottom:none}
+.ind{width:9px;height:9px;border-radius:50%}
+.done{background:var(--green)} .run{background:var(--amber);animation:pulse 1.5s infinite} .queue{background:var(--line-2)}
+.metric-stack{display:grid;gap:14px;margin-top:16px}
+.metricbar small{display:block;color:var(--muted);margin-bottom:6px;font-size:11px}
+.bar{height:8px;background:#fff;border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.bar > div{height:100%;border-radius:999px}
+.docs-grid{display:grid;grid-template-columns:260px 1fr;gap:24px}
+.docs-nav{
+  background:linear-gradient(180deg,#ffffff 0%,#f8fbff 100%);
+  border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:var(--shadow)
+}
+.docs-nav h4{margin:0 0 12px}
+.docs-nav a{
+  display:block;padding:10px 12px;border-radius:12px;color:var(--text-soft);font-size:13px;font-weight:700
+}
+.docs-nav a:hover{background:var(--panel-2);color:var(--text)}
+.docs-main{
+  background:linear-gradient(180deg,#ffffff 0%,#f8fbff 100%);
+  border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow)
+}
+.docs-main h3{margin:0 0 10px;font-size:20px}
+.docs-main h4{margin:18px 0 8px;font-size:15px}
+.docs-main p{color:var(--text-soft);line-height:1.7}
+.docs-main ul{color:var(--text-soft);line-height:1.7}
+.docs-main pre{
+  margin:12px 0 0;background:#f3f7fc;border:1px solid var(--line);border-radius:16px;padding:16px;overflow:auto
+}
+.docs-main code{font-family:'DM Mono',monospace;font-size:12px;color:#274055}
+
+.summary{
+  background:linear-gradient(180deg,#ffffff 0%,#f8fbff 100%);
+  border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow)
+}
+.summary-top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:start}
+.summary h2{margin:0 0 5px;font-size:24px}
+.summary p{margin:0;color:var(--text-soft)}
+.pipe-mini{
+  display:flex;align-items:center;gap:0;flex-wrap:wrap;padding:20px 0;margin:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)
+}
+.pn{min-width:68px;text-align:center;font-size:11px;color:var(--muted);font-family:'DM Mono',monospace}
+.pn .iconbox{width:38px;height:38px;font-size:16px;border-radius:10px;margin:0 auto 6px}
+.arrmini{color:var(--teal);margin:0 6px;font-size:14px}
+.summary-meta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.summary-meta .pill{padding:6px 10px}
+
+.exec-layout{display:grid;grid-template-columns:1fr 380px;gap:24px;margin-top:24px}
+.metrics4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.obs{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.obs strong{display:block;font-size:22px;font-family:'Cormorant Garamond',serif;margin-bottom:3px}
+.obs span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.progress{height:8px;background:#fff;border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.progress > div{height:100%;width:0%;background:linear-gradient(90deg,var(--teal),var(--blue));transition:width .4s ease}
+.hitl{
+  margin-top:18px;display:none;background:var(--amber-soft);border:1px solid #d8e6f3;border-radius:20px;padding:20px;
+  box-shadow:0 0 0 0 rgba(234,123,45,.18);animation:pulseHitl 1.6s infinite
+}
+@keyframes pulseHitl{
+  0%{box-shadow:0 0 0 0 rgba(234,123,45,.18)}
+  100%{box-shadow:0 0 0 16px rgba(234,123,45,0)}
+}
+.hitl h4{margin:0 0 8px;color:#4d6f90;font-size:13px}
+.hitl p{margin:0 0 14px;color:var(--text-soft);line-height:1.65}
+.logs{
+  background:#f7fafd;border-radius:18px;border:1px solid var(--line);overflow:hidden
+}
+.logs-head{
+  padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center;background:#fff
+}
+.log-stream{
+  padding:14px 16px;max-height:520px;overflow:auto;font-family:'DM Mono',monospace;font-size:11px;line-height:1.8;background:#f7fafd
+}
+.logline{display:flex;gap:10px;align-items:start}
+.logline .t{color:#98a7bb;flex:0 0 auto}
+.info{color:#4a83f0}.ok{color:#16a34a}.warn{color:#ea7b2d}
+.hashbox{
+  margin-top:16px;background:#f7fafd;border:1px solid var(--line);border-radius:18px;padding:14px;font-family:'DM Mono',monospace;font-size:10px;line-height:1.8
+}
+.hashrow{display:flex;gap:10px;align-items:center}
+.hashrow .v{color:#4a83f0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.tools-panel{margin-top:18px}
+.toollog-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.tooling{
+  background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px
+}
+.tooling h5{margin:0 0 6px;font-size:13px}
+.tooling p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}
+
+.modal{
+  position:fixed;inset:0;display:none;place-items:center;z-index:2000;background:rgba(19,37,61,.22);backdrop-filter:blur(5px)
+}
+.modal.active{display:grid}
+.modal-card{
+  width:min(920px,92vw);max-height:84vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)
+}
+.modal-head{
+  padding:18px 20px;display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line)
+}
+.modal-body{padding:20px}
+.toastwrap{position:fixed;right:20px;bottom:20px;display:grid;gap:10px;z-index:3000}
+.toast{
+  background:#fff;color:var(--text);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:14px;padding:12px 14px;min-width:280px;box-shadow:var(--shadow)
+}
+
+
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease, transform .55s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.agent-card,.case-row,.case-hero,.builder-card,.panel,.model-card,.agent-row,.connector,.tool-card,.tooling{
+  transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease, background .22s ease;
+}
+.agent-card:hover,.case-row:hover,.case-hero:hover,.builder-card:hover,.panel:hover,.model-card:hover,.agent-row:hover,.connector:hover{
+  transform:translateY(-2px);
+}
+.story-glow{
+  position:relative;overflow:hidden;
+}
+.story-glow:after{
+  content:'';position:absolute;inset:auto -20% -60% auto;width:180px;height:180px;
+  background:radial-gradient(circle, rgba(74,108,247,.08), transparent 68%);
+  pointer-events:none;
+}
+.metric strong,.stat .n,.case-metric strong,.obs strong{
+  letter-spacing:-.02em;
+}
+.hero p,.section-sub,.agent-card p,.case-row p,.docs-main p{
+  max-width:70ch;
+}
+.stepbar{opacity:.92}
+.pipe-node{
+  transition:border-color .22s ease, background .22s ease, box-shadow .22s ease;
+}
+.pipe-node:hover{box-shadow:var(--shadow-sm)}
+.pipe-node.enter{animation:none}
+@keyframes nodeIn{
+  from{opacity:0;transform:translateY(10px) scale(.98)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.logline{animation:fadeIn .28s ease}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.story-strip{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px;
+}
+.story-step{
+  background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow-sm);
+}
+.story-step small{display:block;color:var(--muted);margin-bottom:6px;font-size:10px;text-transform:uppercase;letter-spacing:.08em}
+.story-step strong{display:block;font-size:14px;margin-bottom:4px}
+.story-step p{margin:0;color:var(--text-soft);font-size:12px;line-height:1.55}
+.hero-actions .btn.primary{
+  position:relative;overflow:hidden;
+}
+.hero-actions .btn.primary:after{
+  content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.24),transparent);
+  transform:translateX(-120%);
+  animation:shine 3.2s infinite;
+}
+@keyframes shine{
+  0%{transform:translateX(-120%)}
+  55%,100%{transform:translateX(120%)}
+}
+@media (max-width:760px){
+  .story-strip{grid-template-columns:1fr}
+}
+
+
+.used-modal{
+  position:fixed; inset:0; display:none; place-items:center; z-index:2200;
+  background:rgba(19,37,61,.18); backdrop-filter:blur(6px);
+}
+.used-modal.active{display:grid}
+.used-card{
+  width:min(980px,94vw); max-height:84vh; overflow:hidden;
+  background:#fff; border:1px solid var(--line); border-radius:28px; box-shadow:var(--shadow);
+  display:grid; grid-template-rows:auto 1fr;
+}
+.used-head{
+  display:flex; justify-content:space-between; align-items:center; gap:12px;
+  padding:18px 20px; border-bottom:1px solid var(--line); background:linear-gradient(180deg,#ffffff 0%,#f8fbff 100%);
+}
+.used-body{
+  display:grid; grid-template-columns:260px 1fr; min-height:0;
+}
+.used-sidebar{
+  border-right:1px solid var(--line); background:var(--panel-2); padding:16px;
+}
+.used-sidebar h4{margin:0 0 12px; font-size:15px}
+.used-filter{
+  display:block; width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:#fff; color:var(--text); margin-bottom:10px;
+}
+.used-cat{
+  display:block; width:100%; text-align:left; padding:10px 12px; border-radius:12px; border:1px solid transparent; background:transparent; color:var(--text-soft); cursor:pointer; font-weight:700; margin-bottom:8px;
+}
+.used-cat.active{background:#fff; border-color:var(--line); color:var(--text)}
+.used-main{
+  padding:18px 20px; overflow:auto;
+}
+.used-toolbar{
+  display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:14px;
+}
+.used-grid{
+  display:grid; grid-template-columns:repeat(2,1fr); gap:12px;
+}
+.used-item{
+  display:grid; grid-template-columns:auto 1fr auto; gap:12px; align-items:start;
+  padding:14px; border:1px solid var(--line); border-radius:18px; background:#fff; box-shadow:var(--shadow-sm);
+}
+.used-item h5{margin:0 0 3px; font-size:13px}
+.used-item p{margin:0; color:var(--muted); font-size:12px; line-height:1.55}
+.used-item .meta{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+.used-item .mini-btn{
+  padding:8px 10px; border-radius:10px; border:1px solid var(--line); background:var(--panel-2); color:var(--text); font-weight:700; cursor:pointer;
+}
+.used-empty{
+  padding:24px; border:1px dashed var(--line-2); border-radius:18px; text-align:center; color:var(--muted);
+}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.form-grid .full{grid-column:1 / -1}
+.field{display:grid;gap:8px;font-size:13px}
+.field input,.field select,.field textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--text)}
+.field textarea{min-height:96px;resize:vertical}
+@media (max-width:760px){
+  .form-grid{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .used-body{grid-template-columns:1fr}
+  .used-sidebar{border-right:none; border-bottom:1px solid var(--line)}
+  .used-grid{grid-template-columns:1fr}
+}
+
+@media (max-width:1100px){
+  .hero-grid,.two-col,.exec-layout,.model-layout,.case-body,.docs-grid{grid-template-columns:1fr}
+  .cards3,.stats-grid,.connect-grid,.case-metrics,.tooling-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  nav{padding:12px 16px}
+  .wrap{padding:0 16px}
+  .nav-links{display:none}
+  .cards3,.stats-grid,.connect-grid,.case-metrics,.metrics4,.toollog-grid,.tooling-grid{grid-template-columns:1fr}
+  .case-row,.agent-row{grid-template-columns:1fr}
+  .learning-map{grid-template-columns:1fr}
+  .flow-arrow{display:none}
+}
+
+.slm-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:24px}
+.slm-stack{display:grid;gap:18px}
+.slm-shell{background:linear-gradient(180deg,#ffffff 0%,#f8fbff 100%);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}
+.slm-head{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.slm-body{padding:20px}
+.slm-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.slm-mini{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow-sm)}
+.slm-mini strong{display:block;font-size:13px;margin-bottom:4px}
+.slm-mini p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.form-grid label{display:grid;gap:8px;font-size:13px}
+.toggle-row{display:flex;gap:8px;flex-wrap:wrap}
+.toggle-chip{padding:8px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--text-soft);font-size:12px;font-weight:700;cursor:pointer}
+.toggle-chip.active{background:var(--teal-soft);border-color:#c9eeea;color:var(--teal)}
+.metric-tile-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.metric-tile{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.metric-tile strong{display:block;font-size:18px;margin-bottom:3px}
+.metric-tile span{font-size:11px;color:var(--muted)}
+.runlog{background:#f7fafd;border:1px solid var(--line);border-radius:18px;padding:14px;font-family:'DM Mono',monospace;font-size:11px;line-height:1.8;max-height:260px;overflow:auto}
+.runlog .row{display:flex;gap:10px;align-items:start}
+.runlog .time{color:#98a7bb;flex:0 0 auto}
+.artifact-card{background:linear-gradient(180deg,var(--green-soft),#f6fffa);border:1px solid #b9e9cd;border-radius:20px;padding:18px;display:none}
+.artifact-card.active{display:block}
+.learn-item{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.learn-item:last-child{border-bottom:none}
+.learn-item p{margin:0;color:var(--text-soft);font-size:13px;line-height:1.6}
+.badge{display:inline-flex;align-items:center;justify-content:center;padding:4px 8px;border-radius:999px;font-size:10px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--text-soft)}
+.badge.h2a{background:var(--amber-soft);border-color:#d8e6f3;color:#4f6f96}
+.badge.a2a{background:var(--blue-soft);border-color:#d8e6f3;color:var(--blue)}
+.badge.rlhf{background:var(--violet-soft);border-color:#dbe4ec;color:#50627d}
+@media (max-width:1100px){.slm-grid,.slm-flow,.form-grid,.metric-tile-grid{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-left">
+    <div class="logo"><div class="logo-mark">T</div> Trase <span style="color:var(--muted);font-weight:500">OS</span></div>
+    <div class="nav-links">
+      <a href="#" onclick="showSection('marketplace')">Marketplace</a>
+      <a href="#" onclick="showSection('case-studies')">Case Studies</a>
+      <a href="#" onclick="showSection('build')">Build</a>
+      <a href="#" onclick="showSection('models')">Model Studio</a>
+      <a href="#" onclick="showSection('docs')">SDK / API Docs</a>
+      <a href="#" class="nav-cta" onclick="showSection('build')">+ New Agent</a>
+    </div>
+  </div>
+  <button class="btn ghost" onclick="showSection('docs')"><span class="mono">{ }</span> Docs</button>
+</nav>
+
+<div id="toastwrap" class="toastwrap"></div>
+
+<section id="marketplace" class="page-section active">
+  <div class="wrap hero">
+    <div class="hero-grid reveal">
+      <div>
+        <div class="eyebrow">Agent marketplace · governed runtime</div>
+        <h1 class="serif">The <em>Agentic OS</em> for building, governing, and launching specialized agents</h1>
+        <p>Start with live marketplace agents, or describe a new workflow and let Trase assemble it from reusable micro-agents, connected data, built-in governance, and specialized models.</p>
+        <div class="hero-actions">
+          <button class="btn primary" onclick="showSection('build')">⚡ Build an Agent</button>
+          <button class="btn amber" onclick="showSection('case-studies')">◎ View Case Studies</button>
+          <button class="btn" onclick="showSection('docs')">📘 SDK / API Docs</button>
+        </div>
+      </div>
+      <div class="hero-visual story-glow">
+        <div class="visual-stack">
+          <div class="visual-card">
+            <h4>What Trase makes visible</h4>
+            <p>Reusable micro-agents, governed runtime inheritance, explicit data connections, clear observability, immutable logs, human checkpoints, and learning loops that compound over time.</p>
+          </div>
+          <div class="metric-row">
+            <div class="metric"><strong>147</strong><span><a href="#" onclick="openUsedMicroAgents()" style="text-decoration:underline;color:#4f6f96">Micro-agents</a></span></div>
+            <div class="metric"><strong>84</strong><span>Data connectors</span></div>
+            <div class="metric"><strong>100%</strong><span>Immutable logs</span></div>
+          </div>
+          <div class="visual-card">
+            <h4>Build paths</h4>
+            <p>Natural language, TypeScript / Python SDK, REST API, and YAML config all land in the same governed OS runtime.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap stats">
+    <div class="stats-grid reveal">
+      <div class="stat"><div class="n">147</div><div class="l">Pre-built micro-agents across clinical, admin, research, and defense workflows</div></div>
+      <div class="stat"><div class="n">84</div><div class="l">Data connectors spanning EHR, FHIR, HL7, federal, warehouse, and messaging systems</div></div>
+      <div class="stat"><div class="n">100%</div><div class="l">Execution blocks chained into immutable audit records by default</div></div>
+      <div class="stat"><div class="n">&lt;200ms</div><div class="l">HiTL interrupt latency for policy-triggered human review gates</div></div>
+      <div class="stat"><div class="n">SOC2+</div><div class="l">HIPAA, CMMC, and regulated deployment posture built into the runtime</div></div>
+    </div>
+  </div>
+
+  <div class="wrap section">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow" style="margin-bottom:10px">Featured agents</div>
+        <h2 class="section-title serif">Production-ready agents already in the marketplace</h2>
+        <div class="section-sub">Browse, launch, or use them as the starting point for a new build.</div>
+      </div>
+    </div>
+    <div class="cards3 reveal">
+      <div class="agent-card" onclick="launchAgent('inbox')">
+        <div class="agent-top">
+          <div class="iconbox">📬</div>
+          <div class="status"><span class="dot green"></span> Live · Shadow Mode</div>
+        </div>
+        <h3>Inbox Automation Agent</h3>
+        <p>Triages clinical inbox messages, routes refills, flags urgent items, and inserts mandatory physician review only for high-risk actions.</p>
+        <div class="tags"><span class="tag">EHR Integration</span><span class="tag">HiTL Required</span></div>
+        <div class="mini-metrics"><div><strong>94.2%</strong>Accuracy</div><div><strong>3.1s</strong>Avg latency</div><div><strong>12k</strong>Daily tasks</div></div>
+        <div class="agent-footer"><small>Duke Health</small><button class="btn primary">View Agent</button></div>
+      </div>
+
+      <div class="agent-card" onclick="launchAgent('acquisition')">
+        <div class="agent-top">
+          <div class="iconbox" style="background:var(--amber-soft);border-color:#d8e6f3">⚓</div>
+          <div class="status"><span class="dot blue"></span> Active · Monitored</div>
+        </div>
+        <h3>Acquisition Oversight Agent</h3>
+        <p>Monitors DoD contract modifications, flags velocity anomalies, correlates spend and procurement data, and routes exceptions into review workflows.</p>
+        <div class="tags"><span class="tag">CMMC L3</span><span class="tag">Federal Data</span></div>
+        <div class="mini-metrics"><div><strong>98.7%</strong>Precision</div><div><strong>8ms</strong>Alert latency</div><div><strong>$4.2B</strong>Spend monitored</div></div>
+        <div class="agent-footer"><small>U.S. Navy</small><button class="btn amber">View Agent</button></div>
+      </div>
+
+      <div class="agent-card" onclick="launchAgent('refill')">
+        <div class="agent-top">
+          <div class="iconbox" style="background:var(--violet-soft);border-color:#dbe4ec">💊</div>
+          <div class="status"><span class="dot amber"></span> Staging · Pilot</div>
+        </div>
+        <h3>Prescription Refill Agent</h3>
+        <p>End-to-end refill orchestration with formulary checks, eligibility verification, pre-auth generation, and pharmacy routing with full traceability.</p>
+        <div class="tags"><span class="tag">FHIR R4</span><span class="tag">Pre-Auth</span></div>
+        <div class="mini-metrics"><div><strong>91.5%</strong>Straight-thru</div><div><strong>4.7s</strong>E2E time</div><div><strong>2,300</strong>Daily Rx</div></div>
+        <div class="agent-footer"><small>Duke Health</small><button class="btn">View Agent</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap section">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title serif">Marketplace catalog</h2>
+        <div class="section-sub">A searchable list of available agents across domains.</div>
+      </div>
+    </div>
+    <div class="agent-list-card reveal">
+      <div class="filters">
+        <input class="search" id="agentSearch" placeholder="Search agents..." oninput="renderAgentList()">
+        <select class="select" id="agentFilter" onchange="renderAgentList()">
+          <option value="all">All categories</option>
+          <option value="Clinical Operations">Clinical Operations</option>
+          <option value="Clinical AI & Decision Support">Clinical AI & Decision Support</option>
+          <option value="Administrative & Revenue Cycle">Administrative & Revenue Cycle</option>
+          <option value="Defense & Government">Defense & Government</option>
+          <option value="Integration & Infrastructure">Integration & Infrastructure</option>
+          <option value="Research & Life Sciences">Research & Life Sciences</option>
+        </select>
+      </div>
+      <div id="agentList" class="agent-list"></div>
+    </div>
+  </div>
+</section>
+
+<section id="case-studies" class="page-section">
+  <div class="wrap section" style="padding-top:86px">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow" style="margin-bottom:10px">Case studies</div>
+        <h2 class="section-title serif">Production workflows on Trase OS</h2>
+        <div class="section-sub">Clean case-study cards that show outcomes, workflow shape, and learning loops.</div>
+      </div>
+      <div><button class="btn" onclick="showSection('marketplace')">← Back to Marketplace</button></div>
+    </div>
+
+    <div class="case-grid reveal">
+      <div class="case-hero story-glow">
+        <div class="case-head">
+          <div class="status"><span class="dot amber"></span> Featured production deployment</div>
+          <div class="pill" style="background:var(--green-soft);color:var(--green);border-color:#b9e9cd">since 2024</div>
+        </div>
+        <div class="case-body">
+          <div class="case-profile">
+            <div class="avatar">🩺</div>
+            <div style="font-size:14px;font-weight:700">Manesh R. Patel, MD</div>
+            <div style="font-size:13px;color:var(--text-soft);margin-top:4px">Chief of the Division of Cardiology</div>
+            <div class="pill" style="margin-top:10px;width:max-content">Duke University School of Medicine</div>
+          </div>
+          <div>
+            <h3 style="margin:0 0 14px;font-size:34px" class="serif">Automated RX Refill Processing</h3>
+            <div class="quote">“Trase agents are addressing time-consuming clinical and operational tasks each day, from scheduling and prescription refills to document triage and routing. By automating these processes, Trase helps improve outcomes, reduce costs, and enhance both patient and provider satisfaction.”</div>
+            <div class="case-metrics">
+              <div class="case-metric"><strong>3x Faster</strong><span>Refill turnaround time</span></div>
+              <div class="case-metric"><strong>$193K</strong><span>Annualized cost savings</span></div>
+              <div class="case-metric"><strong>5,490</strong><span>Annualized time savings</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin:0 0 10px">Human ↔ Agent ↔ Agent learning</h3>
+        <p style="margin:0;color:var(--text-soft);line-height:1.65">How the system compounds: human feedback improves the agent, and agent execution improves other agents and specialized models.</p>
+        <div class="learning-map">
+          <div class="node">
+            <h4>Human Review</h4>
+            <p>Reviewers approve, edit, or override high-risk actions.</p>
+            <ul>
+              <li>Corrections captured</li>
+              <li>Rationale attached</li>
+              <li>Approval recorded in log</li>
+            </ul>
+          </div>
+          <div class="flow-arrow"></div>
+          <div class="node">
+            <h4>Agent Runtime</h4>
+            <p>The live agent executes with policies, confidence scores, and outcome tracking.</p>
+            <ul>
+              <li>HiTL checkpoints</li>
+              <li>Outcome telemetry</li>
+              <li>Execution traces</li>
+            </ul>
+          </div>
+          <div class="flow-arrow"></div>
+          <div class="node">
+            <h4>Shared OS Learning</h4>
+            <p>Approved examples and runtime signals feed specialized models and reusable micro-agents.</p>
+            <ul>
+              <li>RLHF batches</li>
+              <li>A2A signals</li>
+              <li>Catalog upgrades</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tooling-grid">
+          <div class="tool-card">
+            <h5>Immutable Logs</h5>
+            <p>Every decision block is chained before the next action runs.</p>
+          </div>
+          <div class="tool-card">
+            <h5>Observability</h5>
+            <p>Runtime latency, throughput, accuracy, and review events stay visible.</p>
+          </div>
+          <div class="tool-card">
+            <h5>HiTL Controls</h5>
+            <p>High-risk actions pause for human approval instead of auto-continuing.</p>
+          </div>
+          <div class="tool-card">
+            <h5>Model Distillation</h5>
+            <p>Approved traces and outcomes can train a smaller, domain-tuned model.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="case-row">
+        <div class="iconbox">💊</div>
+        <div>
+          <h4>Prescription RX Refill Automation</h4>
+          <p>Automates medication refill workflows for cardiology medications with real-time EHR updates, policy checks, and review gates.</p>
+          <div class="row-meta"><span class="pill">Healthcare · Duke Cardiology</span><span class="pill">15 micro-agents</span><span class="pill">Status: Production</span></div>
+        </div>
+        <small>Complexity: High</small>
+      </div>
+
+      <div class="case-row">
+        <div class="iconbox">📨</div>
+        <div>
+          <h4>Fax / Email Triage and Routing</h4>
+          <p>Automates classification, extraction, and routing of inbound documents including referrals, lab results, and prior authorizations.</p>
+          <div class="row-meta"><span class="pill">Healthcare · Duke Cardiology</span><span class="pill">14 micro-agents</span><span class="pill">Status: Production</span></div>
+        </div>
+        <small>Complexity: High</small>
+      </div>
+
+      <div class="case-row">
+        <div class="iconbox">📅</div>
+        <div>
+          <h4>Echocardiogram Scheduling Automation</h4>
+          <p>Monitors new echo orders, verifies insurance, matches patient preferences with slots, and manages reschedules and exceptions.</p>
+          <div class="row-meta"><span class="pill">Healthcare · Duke Cardiology</span><span class="pill">18 micro-agents</span><span class="pill">Status: Production</span></div>
+        </div>
+        <small>Complexity: Very High</small>
+      </div>
+
+      <div class="case-row">
+        <div class="iconbox">🛡️</div>
+        <div>
+          <h4>ATO of the Future: SRG to STIG</h4>
+          <p>Automates Authority to Operate documentation by mapping Security Requirements Guide controls to Security Technical Implementation Guides.</p>
+          <div class="row-meta"><span class="pill">National Security</span><span class="pill">12 micro-agents</span><span class="pill">Status: Production</span></div>
+        </div>
+        <small>Complexity: Very High</small>
+      </div>
+
+      <div class="case-row">
+        <div class="iconbox">📦</div>
+        <div>
+          <h4>Sexual Assault Kit Processing</h4>
+          <p>Automates evidence intake, chain-of-custody tracking, compliance, lab routing, and status reporting for attorney general workflows.</p>
+          <div class="row-meta"><span class="pill">State Government</span><span class="pill">15 micro-agents</span><span class="pill">Status: Implementing</span></div>
+        </div>
+        <small>Complexity: Very High</small>
+      </div>
+
+      <div class="case-row">
+        <div class="iconbox">⚡</div>
+        <div>
+          <h4>Registry & Clinical Trial Data Entry Agent</h4>
+          <p>Automates data entry for clinical registries and trials, extracting data from source documents and populating CRFs.</p>
+          <div class="row-meta"><span class="pill">Clinical Research</span><span class="pill">13 micro-agents</span><span class="pill">Status: Production</span></div>
+        </div>
+        <small>Complexity: High</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="build" class="page-section">
+  <div class="wrap section" style="padding-top:86px">
+    <div class="stepbar">
+      <div class="stepwrap"><div class="bubble done">✓</div><div class="steptext">Marketplace</div></div>
+      <div class="stepline done"></div>
+      <div class="stepwrap"><div class="bubble active">2</div><div class="steptext">Build</div></div>
+      <div class="stepline"></div>
+      <div class="stepwrap"><div class="bubble">3</div><div class="steptext">Workflow</div></div>
+      <div class="stepline"></div>
+      <div class="stepwrap"><div class="bubble">4</div><div class="steptext">Configure</div></div>
+      <div class="stepline"></div>
+      <div class="stepwrap"><div class="bubble">5</div><div class="steptext">Launch</div></div>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <div class="eyebrow" style="margin-bottom:10px">Build a new agent</div>
+        <h2 class="section-title serif">Describe the workflow or build it via SDK</h2>
+        <div class="section-sub">Define the job to be done, then move into the generated workflow editor.</div>
+      </div>
+    </div>
+
+    <div class="builder-shell reveal">
+      <div class="builder-card">
+        <div class="builder-head">
+          <div class="mono" style="font-size:12px;color:var(--muted)">trase-os · builder</div>
+          <div class="tabs">
+            <button class="tab active" onclick="switchBuilderTab('nl', this)">Natural Language</button>
+            <button class="tab" onclick="switchBuilderTab('sdk', this)">SDK / API</button>
+            <button class="tab" onclick="switchBuilderTab('yaml', this)">YAML</button>
+          </div>
+        </div>
+        <div class="builder-body">
+          <div id="builder-nl">
+            <textarea id="agentPrompt" class="prompt" placeholder="Enter a natural language prompt of what you want the agent to do"></textarea>
+            <div class="hints">
+              <span class="hint" onclick="fillHint('inbox')">📬 Inbox Triage</span>
+              <span class="hint" onclick="fillHint('priorauth')">📋 Prior Auth</span>
+              <span class="hint" onclick="fillHint('discharge')">📄 Discharge Summary</span>
+              <span class="hint" onclick="fillHint('acquisition')">⚓ Contract Monitor</span>
+              <span class="hint" onclick="fillHint('sepsis')">🚨 Sepsis Alert</span>
+            </div>
+          </div>
+          <div id="builder-sdk" style="display:none">
+            <div class="code"><span class="cm">// TypeScript SDK</span>
+<span class="kw">import</span> { TraseOS, AgentBuilder } <span class="kw">from</span> <span class="str">'@trase/os-sdk'</span>
+
+<span class="kw">const</span> os = <span class="kw">new</span> <span class="fn">TraseOS</span>({
+  tenant: <span class="str">'duke-health'</span>,
+  compliance: [<span class="str">'HIPAA'</span>, <span class="str">'SOC2'</span>],
+  auditMode: <span class="str">'immutable'</span>
+})
+
+<span class="kw">const</span> agent = <span class="kw">await</span> <span class="kw">new</span> <span class="fn">AgentBuilder</span>(os)
+  .<span class="fn">connect</span>(<span class="str">'EpicEHR'</span>)
+  .<span class="fn">addMicroAgent</span>(<span class="str">'ehr-fhir-reader'</span>)
+  .<span class="fn">addMicroAgent</span>(<span class="str">'nlp-classifier'</span>, { slm: <span class="str">'duke-clinical-v2'</span> })
+  .<span class="fn">addMicroAgent</span>(<span class="str">'smart-router'</span>)
+  .<span class="fn">setHiTL</span>({ threshold: <span class="str">'HIGH_RISK'</span>, reviewerRole: <span class="str">'attending-md'</span> })
+  .<span class="fn">build</span>({ name: <span class="str">'Referral Review Agent'</span> })
+
+<span class="kw">await</span> agent.<span class="fn">launch</span>()</div>
+          </div>
+          <div id="builder-yaml" style="display:none">
+            <div class="code">agent:
+  name: referral-review-agent
+  compliance: [HIPAA, SOC2]
+  audit: immutable
+  micro_agents:
+    - ehr-fhir-reader
+    - payer-rules-agent
+    - nlp-classifier
+    - smart-router
+  hitl:
+    threshold: HIGH_RISK
+    reviewer_role: attending-md
+  slm:
+    base: sonnet-4
+    fine_tune: duke-clinical-corpus-v2</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px">
+            <div style="color:var(--muted);font-size:13px">Natural language, SDK, API, and config all converge into the same governed runtime.</div>
+            <button class="btn primary" onclick="generateAgent()">Generate Agent ⚡</button>
+          </div>
+          <div id="generatedCard" class="gen-card">
+            <strong style="display:block;margin-bottom:6px">Agent created</strong>
+            <div id="generatedText" style="color:var(--text-soft);font-size:14px;line-height:1.6">Referral Review Agent has been created from your request and is ready for workflow editing.</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="workflowSection" style="display:none">
+        <div class="stepbar">
+          <div class="stepwrap"><div class="bubble done">✓</div><div class="steptext">Build</div></div>
+          <div class="stepline done"></div>
+          <div class="stepwrap"><div class="bubble active">3</div><div class="steptext">Workflow</div></div>
+          <div class="stepline"></div>
+          <div class="stepwrap"><div class="bubble">4</div><div class="steptext">Configure</div></div>
+          <div class="stepline"></div>
+          <div class="stepwrap"><div class="bubble">5</div><div class="steptext">Launch</div></div>
+        </div>
+
+        <div class="section-head">
+          <div>
+            <h2 class="section-title serif" id="workflowTitle">Generated workflow</h2>
+            <div class="section-sub">Edit the generated workflow. Add, remove, or keep the proposed micro-agents.</div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn" onclick="addBlankNode()">+ New Micro-Agent</button>
+            <button class="btn primary" onclick="showConfigurePage()">Continue to Configure →</button>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <div class="canvas">
+              <div class="canvas-top">
+                <strong>Agent pipeline</strong>
+                <button class="btn" onclick="renderWorkflow()">Reset layout</button>
+              </div>
+              <div id="workflowPipeline" class="pipeline"></div>
+              <div style="margin-top:16px;padding:14px 16px;border-radius:16px;background:var(--panel-2);border:1px solid var(--line);font-size:13px;color:var(--text-soft)">
+                <strong style="color:var(--text)">Governance layer:</strong> every node executes inside Trase OS policy controls. Inputs, outputs, decisions, and human approvals are hashed before the next agent runs.
+              </div>
+            </div>
+
+            <div class="panel" style="margin-top:18px">
+              <h3 style="margin:0 0 10px">Human ↔ Agent ↔ Agent learning</h3>
+              <div class="learn-item"><div>👩‍⚕️</div><p>Reviewer corrections become approved examples for the next fine-tune batch.</p><div class="badge h2a">H→A</div></div>
+              <div class="learn-item"><div>🤖</div><p>Classification confidence scores can propagate into routing and escalation behavior.</p><div class="badge a2a">A→A</div></div>
+              <div class="learn-item"><div>📈</div><p>Approved runs and reviewer outcomes can distill into a smaller domain-specialized model.</p><div class="badge rlhf">RLHF</div></div>
+            </div>
+          </div>
+
+          <div class="catalog">
+            <div class="catalog-head"><strong>Micro-agent catalog</strong><span class="mono" style="font-size:11px;color:var(--muted)">147 agents</span></div>
+            <input id="catalogSearch" class="catalog-search" placeholder="Search micro-agents..." oninput="renderCatalog(this.value)">
+            <div id="catalogList" class="catalog-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="configureSection" style="display:none">
+        <div class="stepbar">
+          <div class="stepwrap"><div class="bubble done">✓</div><div class="steptext">Build</div></div>
+          <div class="stepline done"></div>
+          <div class="stepwrap"><div class="bubble done">✓</div><div class="steptext">Workflow</div></div>
+          <div class="stepline done"></div>
+          <div class="stepwrap"><div class="bubble active">4</div><div class="steptext">Configure</div></div>
+          <div class="stepline"></div>
+          <div class="stepwrap"><div class="bubble">5</div><div class="steptext">Launch</div></div>
+        </div>
+
+        <div class="section-head">
+          <div>
+            <h2 class="section-title serif">Configure data and controls</h2>
+            <div class="section-sub">Connect systems and set runtime controls.</div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn" onclick="autoConnect()">Auto-connect example</button>
+            <button class="btn" onclick="openModelStudioFromBuild()">Open Model Studio</button>
+            <button class="btn primary" onclick="showLaunchPage()">Build & Review Agent →</button>
+          </div>
+        </div>
+
+        <div class="connect-grid" id="connectorGrid"></div>
+
+        <div class="panel" style="margin-top:18px">
+          <h3 style="margin:0 0 12px">Runtime controls</h3>
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px">
+            <label style="display:grid;gap:8px;font-size:13px">Security policy
+              <select class="select" id="securityPolicy">
+                <option>PHI / HIPAA guarded</option>
+                <option>PII guarded</option>
+                <option>Standard enterprise</option>
+              </select>
+            </label>
+            <label style="display:grid;gap:8px;font-size:13px">Human review threshold
+              <select class="select" id="reviewThreshold">
+                <option>High-risk only</option>
+                <option>Medium + high risk</option>
+                <option>All outbound actions</option>
+              </select>
+            </label>
+            <label style="display:grid;gap:8px;font-size:13px">Audit mode
+              <select class="select" id="auditMode">
+                <option>Immutable full trace</option>
+                <option>Standard event log</option>
+              </select>
+            </label>
+            <label style="display:grid;gap:8px;font-size:13px">Primary model
+              <select class="select" id="primaryModel" onchange="handleModelSelection(this.value)"></select>
+            </label>
+            <label style="display:grid;gap:8px;font-size:13px">Specialized model target
+              <input class="search" id="specGoal" value="Referral decision language tuned to payer policy and care coordination terminology">
+            </label>
+            <div style="display:grid;gap:8px;font-size:13px">
+              <span>Model management</span>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button class="btn" type="button" onclick="openModelStudioFromBuild()">Open Model Studio</button>
+                <div class="pill" id="modelSelectionPill">Using frontier LLM</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="launchSection" style="display:none">
+        <div class="stepbar">
+          <div class="stepwrap"><div class="bubble done">✓</div><div class="steptext">Build</div></div>
+          <div class="stepline done"></div>
+          <div class="stepwrap"><div class="bubble done">✓</div><div class="steptext">Workflow</div></div>
+          <div class="stepline done"></div>
+          <div class="stepwrap"><div class="bubble done">✓</div><div class="steptext">Configure</div></div>
+          <div class="stepline done"></div>
+          <div class="stepwrap"><div class="bubble active">5</div><div class="steptext">Launch</div></div>
+        </div>
+
+        <div class="summary story-glow">
+          <div class="summary-top">
+            <div>
+              <h2 class="serif" id="summaryAgentName">Referral Review Agent</h2>
+              <p id="summaryAgentDesc">Reads EHR context, applies payer rules, drafts next-best-actions, and sends only sensitive cases to human review.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <span class="pill">HIPAA</span>
+              <span class="pill">Immutable logs</span>
+              <span class="pill" id="slmTag">Model: GPT-4.1</span>
+            </div>
+          </div>
+          <div id="summaryPipeline" class="pipe-mini"></div>
+          <div class="summary-meta">
+            <div class="pill"><strong id="microCount">0</strong>&nbsp; micro-agents</div>
+            <div class="pill"><strong id="connectorCount">0</strong>&nbsp; connectors</div>
+            <div class="pill">Kafka immutable log stream</div>
+            <div class="pill">A2A telemetry</div>
+          </div>
+          <div id="launchBtns" style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn primary" id="launchBtn" onclick="launchExecution()">🚀 Launch Agent</button>
+            <button class="btn" onclick="showConfigurePage()">← Edit Config</button>
+          </div>
+          <div id="launchedBanner" style="display:none;padding:14px 16px;border-radius:16px;background:var(--green-soft);border:1px solid #b9e9cd;color:var(--green);font-weight:700;margin-top:14px">
+            ✅ Agent launched. Runtime will pause at the first review checkpoint and remain stopped until a human resolves it.
+          </div>
+        </div>
+
+        <div id="execView" style="display:none" class="exec-layout">
+          <div>
+            <div class="panel">
+              <h3 style="margin:0 0 14px">Live observability</h3>
+              <div class="metrics4">
+                <div class="obs"><strong id="obsTasks">0</strong><span>Tasks processed</span></div>
+                <div class="obs"><strong id="obsAccuracy">—</strong><span>Accuracy</span></div>
+                <div class="obs"><strong id="obsHiTL">0</strong><span>HiTL interrupts</span></div>
+                <div class="obs"><strong id="obsLatency">—</strong><span>Avg latency</span></div>
+              </div>
+              <div style="margin-top:14px;font-size:12px;color:var(--muted);margin-bottom:6px">Pipeline throughput</div>
+              <div class="progress"><div id="obsBar"></div></div>
+              <div id="obsLabel" style="margin-top:6px;font-size:11px;color:var(--muted)">Starting...</div>
+
+              <div id="hitlPanel" class="hitl">
+                <h4>Human-in-the-loop checkpoint</h4>
+                <p>Agent flagged a message as <strong>HIGH RISK</strong> and proposes on-call escalation plus prescription refill hold. Runtime is paused and will not continue until a human acts.</p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap">
+                  <button class="btn primary" onclick="approveHiTL()">Approve Action</button>
+                  <button class="btn amber" onclick="denyHiTL()">Override — Take Manual Control</button>
+                </div>
+              </div>
+
+              <div class="tools-panel">
+                <h3 style="margin:18px 0 12px">Tooling surfaces</h3>
+                <div class="toollog-grid">
+                  <div class="tooling">
+                    <h5>Runtime Status</h5>
+                    <p id="toolRuntimeStatus">Waiting to launch.</p>
+                  </div>
+                  <div class="tooling">
+                    <h5>Last Decision</h5>
+                    <p id="toolLastDecision">No decision yet.</p>
+                  </div>
+                  <div class="tooling">
+                    <h5>Policy Check</h5>
+                    <p id="toolPolicyCheck">No policy events yet.</p>
+                  </div>
+                  <div class="tooling">
+                    <h5>Connector Activity</h5>
+                    <p id="toolConnectorActivity">No connector activity yet.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel" style="margin-top:18px">
+              <h3 style="margin:0 0 10px">Live learning events</h3>
+              <div id="liveLearning">
+                <div class="learn-item"><div>⏳</div><p>Waiting for the first execution events...</p></div>
+              </div>
+            </div>
+
+            <div class="hashbox">
+              <div style="margin-bottom:8px;font-weight:700">Immutable log stream</div>
+              <div style="color:var(--muted);font-size:11px;margin-bottom:10px">Kafka topic commits are appended in order and retained as the system-of-record for runtime events.</div>
+              <div id="hashChain" style="display:grid;gap:6px">
+                <div style="color:var(--muted)">Kafka topic trase.runtime.audit is live. No events committed yet.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="logs">
+              <div class="logs-head">
+                <strong>Audit stream</strong>
+                <span class="mono" style="font-size:11px;color:var(--muted)">LIVE</span>
+              </div>
+              <div id="logStream" class="log-stream">
+                <div class="logline"><span class="t">—</span><span class="info">INFO</span><span>Awaiting launch...</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="models" class="page-section">
+  <div class="wrap section" style="padding-top:86px">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow" style="margin-bottom:10px">Model studio</div>
+        <h2 class="section-title serif">Create an SLM from real data inputs</h2>
+        <div class="section-sub">Select a sample dataset, choose the optimization target, then attach a fine-tuning file before packaging the deployable artifact.</div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn" onclick="backFromModelStudio()">← Back to Build</button>
+        <button class="btn primary" onclick="showSection('docs')">View model docs</button>
+      </div>
+    </div>
+
+    <div class="slm-shell reveal">
+      <div class="slm-head">
+        <div class="mono" style="font-size:12px;color:var(--muted)">trase-os · model-studio</div>
+        <div class="tabs">
+          <button class="tab active">SLM Creation</button>
+          <button class="tab">Evaluation</button>
+          <button class="tab">Registry</button>
+        </div>
+      </div>
+      <div class="slm-body">
+        <div class="slm-flow" style="margin-top:0">
+          <div class="slm-mini"><strong>1. Point to sample dataset</strong><p>Select approved traces to create a student-ready distillation set.</p></div>
+          <div class="slm-mini"><strong>2. Optimize model shape</strong><p>Tune the student build for lower cost, lower latency, or higher accuracy.</p></div>
+          <div class="slm-mini"><strong>3. Fine-tune model</strong><p>Attach a training file and run parameter-efficient fine-tuning on the student model.</p></div>
+          <div class="slm-mini"><strong>4. Quantize + publish</strong><p>Compress and register the final model artifact for governed runtime use.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slm-grid reveal" style="margin-top:24px">
+      <div class="slm-stack">
+        <div class="slm-shell">
+          <div class="slm-head">
+            <div>
+              <strong>Step 1 · Student model build</strong>
+              <div class="section-sub">Select a sample dataset and choose how the student model should be optimized.</div>
+            </div>
+            <span class="pill">Teacher → Student</span>
+          </div>
+          <div class="slm-body">
+            <div class="form-grid">
+              <label>Sample dataset
+                <select class="select" id="distillDataset" onchange="previewDistillDataset()">
+                  <option value="duke-referrals-sample-v2">approved_traces://duke-referrals-sample-v2</option>
+                  <option value="rx-refill-sample-v4">approved_traces://rx-refill-sample-v4</option>
+                  <option value="inbox-triage-sample-v3">approved_traces://inbox-triage-sample-v3</option>
+                  <option value="contract-monitor-sample-v1">approved_traces://contract-monitor-sample-v1</option>
+                </select>
+              </label>
+              <label>Student base model
+                <select class="select" id="studentBase">
+                  <option>llama-3.2-3b</option>
+                  <option>mistral-7b-instruct</option>
+                  <option>qwen-2.5-3b</option>
+                </select>
+              </label>
+            </div>
+            <div style="margin-top:16px">
+              <div style="font-size:13px;font-weight:700;margin-bottom:8px">Optimization target</div>
+              <div class="toggle-row">
+                <button class="toggle-chip active" data-goal="cost" onclick="setDistillGoal('cost', this)">Optimize for cost</button>
+                <button class="toggle-chip" data-goal="latency" onclick="setDistillGoal('latency', this)">Optimize for latency</button>
+                <button class="toggle-chip" data-goal="accuracy" onclick="setDistillGoal('accuracy', this)">Optimize for accuracy</button>
+              </div>
+            </div>
+            <div class="metric-tile-grid" id="distillPreviewTiles">
+              <div class="metric-tile"><strong>1.6M</strong><span>Eligible tokens</span></div>
+              <div class="metric-tile"><strong>24k</strong><span>Approved demonstrations</span></div>
+              <div class="metric-tile"><strong>31%</strong><span>Projected cost drop</span></div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+              <button class="btn primary" onclick="runDistillation()">Run distillation</button>
+              <button class="btn" onclick="previewDistillDataset()">Refresh preview</button>
+            </div>
+            <div id="distillSummary" style="margin-top:16px;padding:14px 16px;border-radius:16px;background:var(--panel-2);border:1px solid var(--line);font-size:13px;color:var(--text-soft)">
+              Using <strong style="color:var(--text)">approved_traces://duke-referrals-sample-v2</strong>. Current target is <strong style="color:var(--text)">cost</strong>, which prioritizes lower training spend and efficient student behavior while preserving core decision quality.
+            </div>
+          </div>
+        </div>
+
+        <div class="slm-shell">
+          <div class="slm-head">
+            <div>
+              <strong>Step 2 · Fine-tune model</strong>
+              <div class="section-sub">Attach a training data file and run parameter-efficient fine-tuning on the student model.</div>
+            </div>
+            <span class="pill">Fine-tuning</span>
+          </div>
+          <div class="slm-body">
+            <div class="form-grid">
+              <label>Training data file
+                <select class="select" id="finetuneFile" onchange="previewFineTuneFile()">
+                  <option value="files://duke-review-overrides-v1.jsonl">files://duke-review-overrides-v1.jsonl</option>
+                  <option value="files://referral-routing-feedback-v2.parquet">files://referral-routing-feedback-v2.parquet</option>
+                  <option value="files://rx-refill-approved-actions-v3.jsonl">files://rx-refill-approved-actions-v3.jsonl</option>
+                </select>
+              </label>
+              <label>Adapter method
+                <select class="select" id="adapterMethod">
+                  <option>LoRA</option>
+                  <option>QLoRA</option>
+                  <option>IA3</option>
+                </select>
+              </label>
+              <label>PEFT rank
+                <select class="select" id="peftRank">
+                  <option>16</option>
+                  <option selected>32</option>
+                  <option>64</option>
+                </select>
+              </label>
+              <label>Epochs
+                <select class="select" id="ftEpochs">
+                  <option>2</option>
+                  <option selected>3</option>
+                  <option>4</option>
+                </select>
+              </label>
+            </div>
+            <div class="metric-tile-grid" id="finetunePreviewTiles">
+              <div class="metric-tile"><strong>8,420</strong><span>Examples loaded</span></div>
+              <div class="metric-tile"><strong>11</strong><span>Schema features</span></div>
+              <div class="metric-tile"><strong>+4.8</strong><span>Projected quality gain</span></div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+              <button class="btn primary" onclick="runFineTune()">Fine-tune model</button>
+              <button class="btn" onclick="previewFineTuneFile()">Refresh file stats</button>
+            </div>
+            <div id="finetuneSummary" style="margin-top:16px;padding:14px 16px;border-radius:16px;background:var(--panel-2);border:1px solid var(--line);font-size:13px;color:var(--text-soft)">
+              Training file <strong style="color:var(--text)">files://duke-review-overrides-v1.jsonl</strong> will be merged with the student dataset and trained with <strong style="color:var(--text)">LoRA rank 32</strong> using parameter-efficient fine-tuning.
+            </div>
+          </div>
+        </div>
+
+        <div class="slm-shell">
+          <div class="slm-head">
+            <div>
+              <strong>Step 3 · Quantize and produce model artifact</strong>
+              <div class="section-sub">Once the adapter checkpoint lands, package the final SLM for runtime deployment.</div>
+            </div>
+            <span class="pill">INT4 / AWQ</span>
+          </div>
+          <div class="slm-body">
+            <div class="metric-tile-grid" id="artifactMetrics">
+              <div class="metric-tile"><strong id="artifactSize">—</strong><span>Artifact size</span></div>
+              <div class="metric-tile"><strong id="artifactLatency">—</strong><span>P95 latency</span></div>
+              <div class="metric-tile"><strong id="artifactQuality">—</strong><span>Eval score</span></div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+              <button class="btn primary" onclick="runQuantization()">Quantize model</button>
+              <button class="btn" onclick="publishModelArtifact()">Publish artifact</button>
+            </div>
+            <div id="artifactCard" class="artifact-card" style="margin-top:16px">
+              <div style="font-size:13px;font-weight:700;margin-bottom:8px">Produced artifact</div>
+              <div style="font-size:14px;line-height:1.7;color:#21543a">
+                <strong id="artifactName">duke-clinical-mini-cost-tuned-q4</strong><br>
+                Registry path: <span class="mono" id="artifactPath">registry://models/duke-clinical-mini-cost-tuned-q4</span><br>
+                Lineage: <span class="mono" id="artifactLineage">student build → fine-tune → awq-int4</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slm-stack">
+        <div class="slm-shell">
+          <div class="slm-head">
+            <strong>Live build console</strong>
+            <span class="mono" style="font-size:11px;color:var(--muted)">LIVE SESSION</span>
+          </div>
+          <div class="slm-body">
+            <div class="runlog" id="slmRunLog">
+              <div class="row"><span class="time">00:00:00</span><span class="info">INFO</span><span>Model Studio session initialized.</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slm-shell">
+          <div class="slm-head">
+            <strong>Current build state</strong>
+            <span class="pill" id="slmStatePill">Not started</span>
+          </div>
+          <div class="slm-body">
+            <div class="learn-item"><div>📚</div><p id="slmStateDistill">No distillation run yet.</p><div class="badge a2a">Distill</div></div>
+            <div class="learn-item"><div>🧩</div><p id="slmStateFineTune">No fine-tune run yet.</p><div class="badge rlhf">Tune</div></div>
+            <div class="learn-item"><div>⚡</div><p id="slmStateQuant">No quantized artifact generated yet.</p><div class="badge h2a">Q4</div></div>
+          </div>
+        </div>
+
+        <div class="slm-shell">
+          <div class="slm-head">
+            <strong>Active inputs</strong>
+            <span class="pill">Selections</span>
+          </div>
+          <div class="slm-body">
+            <div class="learn-item"><div>🗂️</div><p id="slmSelectionDataset">Dataset: approved_traces://duke-referrals-sample-v2</p><div class="badge a2a">Data</div></div>
+            <div class="learn-item"><div>🎯</div><p id="slmSelectionGoal">Objective: cost optimization</p><div class="badge rlhf">Goal</div></div>
+            <div class="learn-item"><div>🛠️</div><p id="slmSelectionTune">Fine-tune: files://duke-review-overrides-v1.jsonl · LoRA r32 · 3 epochs</p><div class="badge h2a">Train</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section id="docs" class="page-section">
+  <div class="wrap section" style="padding-top:86px">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow" style="margin-bottom:10px">SDK / API documentation</div>
+        <h2 class="section-title serif">Build the same agent programmatically</h2>
+        <div class="section-sub">Technical documentation for SDK, REST API, checkpoints, and model integration.</div>
+      </div>
+    </div>
+
+    <div class="docs-grid reveal">
+      <div class="docs-nav">
+        <h4>Documentation</h4>
+        <a href="#docs-ts">TypeScript SDK</a>
+        <a href="#docs-py">Python SDK</a>
+        <a href="#docs-rest">REST API</a>
+        <a href="#docs-launch">Launch + checkpoint behavior</a>
+        <a href="#docs-models">Model Studio integration</a>
+      </div>
+
+      <div class="docs-main">
+        <h3 id="docs-ts">TypeScript SDK</h3>
+        <p>Create a governed agent, attach connectors, register micro-agents, define the human review policy, and launch into the runtime.</p>
+        <pre><code>import { TraseOS, AgentBuilder } from '@trase/os-sdk'
+
+const os = new TraseOS({
+  tenant: 'duke-health',
+  compliance: ['HIPAA', 'SOC2'],
+  auditMode: 'immutable',
+})
+
+const agent = await new AgentBuilder(os)
+  .connect('EpicEHR')
+  .connect('FHIR')
+  .connect('DocumentVault')
+  .addMicroAgent('ehr-fhir-reader')
+  .addMicroAgent('payer-rules-agent')
+  .addMicroAgent('nlp-classifier', {
+    slm: 'duke-clinical-v2',
+  })
+  .addMicroAgent('smart-router')
+  .setHiTL({
+    threshold: 'HIGH_RISK',
+    reviewerRole: 'attending-md',
+    pauseExecution: true,
+  })
+  .build({
+    name: 'Referral Review Agent',
+    description: 'Referral triage with governed routing',
+  })
+
+await agent.launch()</code></pre>
+
+        <h4 id="docs-py">Python SDK</h4>
+        <pre><code>from trase_os import TraseOS, AgentBuilder
+
+os = TraseOS(
+    tenant="duke-health",
+    compliance=["HIPAA", "SOC2"],
+    audit_mode="immutable",
+)
+
+agent = (
+    AgentBuilder(os)
+    .connect("EpicEHR")
+    .connect("FHIR")
+    .connect("DocumentVault")
+    .add_micro_agent("ehr-fhir-reader")
+    .add_micro_agent("payer-rules-agent")
+    .add_micro_agent("nlp-classifier", slm="duke-clinical-v2")
+    .add_micro_agent("smart-router")
+    .set_hitl(
+        threshold="HIGH_RISK",
+        reviewer_role="attending-md",
+        pause_execution=True,
+    )
+    .build(
+        name="Referral Review Agent",
+        description="Referral triage with governed routing",
+    )
+)
+
+agent.launch()</code></pre>
+
+        <h4 id="docs-rest">REST API</h4>
+        <p>Everything available in the SDK is also available over REST.</p>
+        <pre><code>POST /v2/agents
+Authorization: Bearer sk-tr-...
+
+{
+  "name": "Referral Review Agent",
+  "description": "Referral triage with governed routing",
+  "compliance": ["HIPAA", "SOC2"],
+  "audit_mode": "immutable",
+  "connectors": ["EpicEHR", "FHIR", "DocumentVault"],
+  "micro_agents": [
+    "ehr-fhir-reader",
+    "payer-rules-agent",
+    "nlp-classifier",
+    "smart-router"
+  ],
+  "hitl": {
+    "threshold": "HIGH_RISK",
+    "reviewer_role": "attending-md",
+    "pause_execution": true
+  },
+  "slm": {
+    "name": "duke-clinical-v2"
+  }
+}</code></pre>
+
+        <h4 id="docs-launch">Launch + checkpoint behavior</h4>
+        <p>When the runtime encounters a policy-triggered checkpoint, execution pauses and stays stopped until a reviewer explicitly approves or overrides the action.</p>
+        <ul>
+          <li><strong>approve</strong> resumes execution</li>
+          <li><strong>override</strong> records a negative example for RLHF and hands control to a human</li>
+          <li>all checkpoint events are written to the immutable audit chain</li>
+          <li>runtime tooling surfaces logs, latency, connector activity, and decision state in real time</li>
+        </ul>
+        <pre><code>POST /v2/agents/{agent_id}/checkpoints/{checkpoint_id}/approve
+POST /v2/agents/{agent_id}/checkpoints/{checkpoint_id}/override</code></pre>
+
+        <h4 id="docs-models">Model Studio integration</h4>
+        <p>Approved runs, reviewer feedback, and agent-to-agent telemetry can be sent to Model Studio for distillation and fine-tuning of a specialized language model.</p>
+        <pre><code>POST /v2/models/jobs
+{
+  "base_model": "sonnet-4",
+  "distill_from": ["approved_traces", "reviewer_feedback"],
+  "fine_tune_target": "duke-clinical-v2",
+  "evaluation_suite": "clinical-referral-heldout-v3"
+}</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<div id="microAgentModal" class="modal">
+  <div class="modal-card" style="width:min(760px,92vw)">
+    <div class="modal-head">
+      <div>
+        <strong>Configure micro-agent</strong>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px">Define the runtime behavior, tool action, and expected output for the new micro-agent.</div>
+      </div>
+      <button class="btn" onclick="closeMicroAgentModal()">Close</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <label class="field">
+          <span>Name</span>
+          <input id="microName" placeholder="Referral Prioritizer">
+        </label>
+        <label class="field">
+          <span>Type</span>
+          <select id="microType">
+            <option>ACTION</option>
+            <option>INPUT</option>
+            <option>AI</option>
+            <option>ROUTING</option>
+            <option>COMPLIANCE</option>
+            <option>NOTIFICATION</option>
+            <option>CUSTOM</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Execution mode</span>
+          <select id="microExecutionMode">
+            <option>Tool call</option>
+            <option>API request</option>
+            <option>Database query</option>
+            <option>Workflow trigger</option>
+            <option>Message publish</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Target system</span>
+          <input id="microTargetSystem" placeholder="Task Router API">
+        </label>
+        <label class="field full">
+          <span>Tool call or action</span>
+          <input id="microToolAction" placeholder="POST /tasks/prioritize">
+        </label>
+        <label class="field full">
+          <span>Input contract</span>
+          <textarea id="microInputContract" placeholder="patient_id, urgency_signals, insurance_class, routing_context"></textarea>
+        </label>
+        <label class="field full">
+          <span>Expected outcome</span>
+          <textarea id="microOutcome" placeholder="Return prioritized work queue with severity labels and escalation path."></textarea>
+        </label>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:18px">
+        <button class="btn" onclick="closeMicroAgentModal()">Cancel</button>
+        <button class="btn primary" onclick="createConfiguredMicroAgent()">Add Micro-Agent</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="usedMicroModal" class="used-modal">
+  <div class="used-card">
+    <div class="used-head">
+      <div>
+        <strong>Micro-agent Library</strong>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px">
+          Reusable building blocks used in the current agent, with the full catalog styled like an app marketplace.
+        </div>
+      </div>
+      <button class="btn" onclick="closeUsedMicroAgents()">Close</button>
+    </div>
+    <div class="used-body">
+      <div class="used-sidebar">
+        <h4>Browse</h4>
+        <input id="usedSearch" class="used-filter" placeholder="Search micro-agents..." oninput="renderUsedMicroAgents()">
+        <button class="used-cat active" data-cat="Current Workflow" onclick="setUsedCategory('Current Workflow', this)">Current Workflow</button>
+        <button class="used-cat" data-cat="Clinical Input" onclick="setUsedCategory('Clinical Input', this)">Clinical Input</button>
+        <button class="used-cat" data-cat="AI & NLP" onclick="setUsedCategory('AI & NLP', this)">AI & NLP</button>
+        <button class="used-cat" data-cat="Routing" onclick="setUsedCategory('Routing', this)">Routing</button>
+        <button class="used-cat" data-cat="Compliance" onclick="setUsedCategory('Compliance', this)">Compliance</button>
+        <button class="used-cat" data-cat="Notifications" onclick="setUsedCategory('Notifications', this)">Notifications</button>
+        <button class="used-cat" data-cat="Defense" onclick="setUsedCategory('Defense', this)">Defense</button>
+        <button class="used-cat" data-cat="Admin & Ops" onclick="setUsedCategory('Admin & Ops', this)">Admin & Ops</button>
+      </div>
+      <div class="used-main">
+        <div class="used-toolbar">
+          <div>
+            <strong id="usedTitle">Current Workflow</strong>
+            <div id="usedSubtitle" style="font-size:12px;color:var(--muted);margin-top:4px">Micro-agents currently assembled into this agent.</div>
+          </div>
+          <div class="pill" id="usedCount">0 shown</div>
+        </div>
+        <div id="usedMicroList" class="used-grid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const hints = {
+  inbox: 'Build a clinical inbox triage agent that reads Epic FHIR messages, classifies urgency with a specialized language model trained on Duke clinical data, routes prescription refills to pharmacy, appointment requests to scheduling, and flags anything HIGH risk for physician review before taking action. Requires HIPAA audit logging and immutable logs.',
+  priorauth: 'Create a prior authorization agent that reads incoming PA requests from Epic, verifies eligibility via payer API, checks formulary and medical policy rules, auto-approves standard requests, and routes complex cases to utilization management with full compliance logging.',
+  discharge: 'Build a discharge summary agent that reads the full patient encounter from Epic FHIR, extracts key clinical findings, generates a structured summary using the clinical SLM, routes to the attending for review, and posts the finalized note back to the EHR.',
+  acquisition: 'Create an acquisition oversight agent for DoD contracts that monitors USAspending.gov for contract modifications, calculates modification velocity anomalies, cross-references against federal and public reporting sources, and alerts the program office when thresholds are exceeded.',
+  sepsis: 'Build a sepsis early warning agent that continuously monitors patient vitals and lab values from Epic in real-time, calculates qSOFA and SIRS scores, and triggers an immediate alert to the clinical team with recommended bundle actions when criteria are met.',
+};
+
+const microAgentCatalog = [
+  { cat: 'Clinical Input', id:'ehr-fhir-reader', icon:'📋', name:'EHR FHIR Reader', desc:'Reads FHIR R4 resources from Epic/Cerner' },
+  { cat: 'Clinical Input', id:'inbox-watcher', icon:'📬', name:'Inbox Watcher', desc:'Polls clinical inbox for new messages' },
+  { cat: 'Clinical Input', id:'lab-results-ingestor', icon:'🔬', name:'Lab Results Ingestor', desc:'Ingests HL7/FHIR lab results' },
+  { cat: 'AI & NLP', id:'nlp-classifier', icon:'🧠', name:'NLP Classifier', desc:'Classifies text with a specialized language model' },
+  { cat: 'AI & NLP', id:'entity-extractor', icon:'🔎', name:'Entity Extractor', desc:'Extracts clinical entities from free text' },
+  { cat: 'AI & NLP', id:'summarizer', icon:'📝', name:'Clinical Summarizer', desc:'Generates structured clinical summaries' },
+  { cat: 'Routing', id:'smart-router', icon:'🔀', name:'Smart Router', desc:'Rules + ML based routing and escalation' },
+  { cat: 'Routing', id:'escalation-engine', icon:'🚨', name:'Escalation Engine', desc:'Triggers escalation trees on conditions' },
+  { cat: 'Compliance', id:'hipaa-guard', icon:'🛡️', name:'HIPAA Guard', desc:'PHI de-identification and consent checks' },
+  { cat: 'Compliance', id:'audit-logger', icon:'📖', name:'Audit Logger', desc:'Cryptographic immutable log writer' },
+  { cat: 'Notifications', id:'pharmacy-notifier', icon:'🏥', name:'Pharmacy Notifier', desc:'Sends orders to pharmacy systems' },
+  { cat: 'Notifications', id:'ehr-task-writer', icon:'📌', name:'EHR Task Writer', desc:'Creates in-basket tasks in Epic/Cerner' },
+  { cat: 'Defense', id:'contract-monitor', icon:'⚓', name:'Contract Monitor', desc:'Watches USAspending for contract changes' },
+  { cat: 'Defense', id:'acquisition-scorer', icon:'📉', name:'Acquisition Scorer', desc:'Scores modification velocity risk' },
+  { cat: 'Admin & Ops', id:'prior-auth-generator', icon:'📄', name:'Prior Auth Generator', desc:'Generates prior authorization requests' },
+  { cat: 'Admin & Ops', id:'appointment-scheduler', icon:'📅', name:'Appointment Scheduler', desc:'Books and reschedules via EHR APIs' }
+];
+
+const connectors = [
+  { id:'epic', icon:'🏥', name:'Epic EHR', type:'EHR · FHIR R4' },
+  { id:'cerner', icon:'💊', name:'Oracle Cerner', type:'EHR · HL7 / FHIR' },
+  { id:'fhir', icon:'🔗', name:'FHIR R4 Server', type:'Interop Standard' },
+  { id:'hl7', icon:'📡', name:'HL7 v2 Gateway', type:'Interop · MLLP' },
+  { id:'snowflake', icon:'❄️', name:'Snowflake', type:'Data Warehouse' },
+  { id:'usaspending', icon:'🇺🇸', name:'USAspending.gov', type:'Federal Contracts' },
+  { id:'surescripts', icon:'💊', name:'SureScripts', type:'eRx Network' },
+  { id:'vault', icon:'🗂️', name:'Document Vault', type:'Source Documents' },
+  { id:'crm', icon:'☁️', name:'CRM / Case System', type:'Case Workflow' },
+  { id:'labcorp', icon:'🧪', name:'LabCorp API', type:'Lab Results' },
+  { id:'messaging', icon:'💬', name:'Secure Messaging', type:'Internal Messaging' },
+  { id:'warehouse', icon:'📊', name:'Analytics Warehouse', type:'Historical Data' }
+];
+
+const allAgents = [
+  { cat: 'Clinical Operations', agents: ['📬 Inbox Automation Agent','📋 Prior Authorization Agent','📅 Appointment Scheduling Agent','📄 Discharge Summary Agent','🔬 Lab Results Router','💊 Prescription Refill Agent','🏥 OR Scheduling Agent','💊 Medication Reconciliation Agent'] },
+  { cat: 'Clinical AI & Decision Support', agents: ['🚨 Sepsis Early Warning Agent','⚠️ Deterioration Predictor','🧬 Genomics Pipeline Agent','📈 Risk Stratification Agent','🩺 Differential Diagnosis Agent'] },
+  { cat: 'Administrative & Revenue Cycle', agents: ['💰 Claims Adjudication Agent','🔐 Prior Auth Automation Agent','📑 Insurance Eligibility Verifier','📉 Denial Management Agent'] },
+  { cat: 'Defense & Government', agents: ['⚓ Acquisition Oversight Agent','📊 Contract Velocity Monitor','🛡️ CMMC Compliance Checker','🏗️ MILCON Project Tracker'] },
+  { cat: 'Integration & Infrastructure', agents: ['🔗 FHIR R4 Sync Agent','📡 HL7 v2 Transform Agent','🔄 ETL Orchestrator Agent','📖 Audit Log Verifier'] },
+  { cat: 'Research & Life Sciences', agents: ['🧬 Clinical Trial Screener','📓 REDCap Survey Agent','📊 Protocol Deviation Detector','💡 Drug Discovery Pipeline'] }
+];
+
+let currentAgentName = 'Referral Review Agent';
+let currentAgentDesc = 'Reads EHR context, applies payer rules, drafts next-best-actions, and sends only sensitive cases to human review.';
+let workflowNodes = [
+  { id:'ehr-fhir-reader', icon:'📋', name:'EHR FHIR Reader', type:'INPUT' },
+  { id:'nlp-classifier', icon:'🧠', name:'NLP Classifier', type:'AI' },
+  { id:'hipaa-guard', icon:'🛡️', name:'HIPAA Guard', type:'COMPLIANCE' },
+  { id:'smart-router', icon:'🔀', name:'Smart Router', type:'ROUTING' },
+  { id:'audit-logger', icon:'📖', name:'Audit Logger', type:'COMPLIANCE' },
+];
+let connectedSources = new Set(['epic','fhir','vault','crm']);
+let execInterval = null;
+let execCount = 0;
+let hitlShown = false;
+let builderTab = 'nl';
+let selectedModel = 'gpt-4.1';
+let createdSLMOptions = [
+  { value:'duke-clinical-mini-v3-q4', label:'Duke Clinical Mini v3 Q4', group:'Created SLMs' },
+  { value:'referral-ops-mini-v2-q4', label:'Referral Ops Mini v2 Q4', group:'Created SLMs' }
+];
+const frontierModels = [
+  { value:'gpt-4.1', label:'GPT-4.1', group:'Frontier LLMs' },
+  { value:'gpt-4.1-mini', label:'GPT-4.1 mini', group:'Frontier LLMs' },
+  { value:'claude-sonnet-4', label:'Claude Sonnet 4', group:'Frontier LLMs' }
+];
+let returnSectionAfterModels = 'build';
+let lastBuildSubsection = 'workflow';
+
+function showSection(id, preserveScroll = false){
+  document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (!preserveScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toast(msg){
+  const wrap = document.getElementById('toastwrap');
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  wrap.appendChild(t);
+  setTimeout(() => {
+    t.style.opacity = '0';
+    t.style.transform = 'translateY(6px)';
+    t.style.transition = 'all .25s ease';
+    setTimeout(() => t.remove(), 250);
+  }, 2600);
+}
+
+function renderAgentList(){
+  const q = (document.getElementById('agentSearch')?.value || '').toLowerCase().trim();
+  const f = (document.getElementById('agentFilter')?.value || 'all');
+  const list = document.getElementById('agentList');
+  const rows = [];
+  allAgents.forEach(group => {
+    if (f !== 'all' && group.cat !== f) return;
+    group.agents.forEach(name => {
+      if (q && !name.toLowerCase().includes(q)) return;
+      rows.push({ cat: group.cat, name });
+    });
+  });
+  list.innerHTML = rows.map((row, idx) => `
+    <div class="agent-row">
+      <div class="iconbox">${row.name.split(' ')[0]}</div>
+      <div>
+        <h4>${row.name.replace(/^\S+\s/, '')}</h4>
+        <p>${row.cat} workflow deployed on the governed Trase runtime with reusable micro-agents and built-in auditability.</p>
+        <div class="row-meta">
+          <span class="pill">${row.cat}</span>
+          <span class="pill">Production-ready</span>
+          <span class="pill">${10 + (idx % 9)} micro-agents</span>
+        </div>
+      </div>
+      <button class="btn" onclick="prefillFromList('${row.name.replace(/'/g, "\\'")}')">Build from this</button>
+    </div>
+  `).join('');
+}
+
+function prefillFromList(name){
+  const cleaned = name.replace(/^\S+\s/, '');
+  document.getElementById('agentPrompt').value = `Build a governed ${cleaned} for my regulated institution with reusable micro-agents, live observability, immutable logs, and human review for sensitive actions.`;
+  showSection('build');
+  toast('Prompt loaded from marketplace');
+}
+
+function switchBuilderTab(tab, el){
+  builderTab = tab;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('builder-nl').style.display = tab === 'nl' ? 'block' : 'none';
+  document.getElementById('builder-sdk').style.display = tab === 'sdk' ? 'block' : 'none';
+  document.getElementById('builder-yaml').style.display = tab === 'yaml' ? 'block' : 'none';
+}
+
+function fillHint(key){
+  document.getElementById('agentPrompt').value = hints[key];
+}
+
+function generateAgent(){
+  const prompt = (document.getElementById('agentPrompt').value || '').trim();
+  if (!prompt && builderTab === 'nl'){
+    toast('Please describe the agent first');
+    return;
+  }
+
+  const lower = prompt.toLowerCase();
+  if (lower.includes('prior auth')){
+    currentAgentName = 'Prior Authorization Agent';
+    currentAgentDesc = 'Verifies eligibility, checks payer rules, drafts submissions, and escalates only edge cases.';
+    workflowNodes = [
+      { id:'ehr-fhir-reader', icon:'📋', name:'EHR FHIR Reader', type:'INPUT' },
+      { id:'prior-auth-generator', icon:'📄', name:'Prior Auth Generator', type:'ACTION' },
+      { id:'nlp-classifier', icon:'🧠', name:'NLP Classifier', type:'AI' },
+      { id:'smart-router', icon:'🔀', name:'Smart Router', type:'ROUTING' },
+      { id:'audit-logger', icon:'📖', name:'Audit Logger', type:'COMPLIANCE' },
+    ];
+  } else if (lower.includes('contract') || lower.includes('acquisition') || lower.includes('dod')){
+    currentAgentName = 'Acquisition Oversight Agent';
+    currentAgentDesc = 'Monitors federal spend and contract changes, scores anomalies, and routes exceptions with full traceability.';
+    workflowNodes = [
+      { id:'contract-monitor', icon:'⚓', name:'Contract Monitor', type:'INPUT' },
+      { id:'acquisition-scorer', icon:'📉', name:'Acquisition Scorer', type:'AI' },
+      { id:'smart-router', icon:'🔀', name:'Smart Router', type:'ROUTING' },
+      { id:'audit-logger', icon:'📖', name:'Audit Logger', type:'COMPLIANCE' },
+    ];
+  } else if (lower.includes('sepsis')){
+    currentAgentName = 'Sepsis Early Warning Agent';
+    currentAgentDesc = 'Monitors vitals and labs, calculates risk, and triggers immediate escalation when criteria are met.';
+    workflowNodes = [
+      { id:'lab-results-ingestor', icon:'🔬', name:'Lab Results Ingestor', type:'INPUT' },
+      { id:'nlp-classifier', icon:'🧠', name:'Clinical Scorer', type:'AI' },
+      { id:'escalation-engine', icon:'🚨', name:'Escalation Engine', type:'ROUTING' },
+      { id:'hipaa-guard', icon:'🛡️', name:'HIPAA Guard', type:'COMPLIANCE' },
+      { id:'audit-logger', icon:'📖', name:'Audit Logger', type:'COMPLIANCE' },
+    ];
+  } else {
+    currentAgentName = 'Referral Review Agent';
+    currentAgentDesc = 'Reads EHR context, applies payer rules, drafts next-best-actions, and sends only sensitive cases to human review.';
+    workflowNodes = [
+      { id:'ehr-fhir-reader', icon:'📋', name:'EHR FHIR Reader', type:'INPUT' },
+      { id:'nlp-classifier', icon:'🧠', name:'NLP Classifier', type:'AI' },
+      { id:'hipaa-guard', icon:'🛡️', name:'HIPAA Guard', type:'COMPLIANCE' },
+      { id:'smart-router', icon:'🔀', name:'Smart Router', type:'ROUTING' },
+      { id:'audit-logger', icon:'📖', name:'Audit Logger', type:'COMPLIANCE' },
+    ];
+  }
+
+  document.getElementById('generatedCard').classList.add('active');
+  document.getElementById('generatedText').textContent = `${currentAgentName} has been created from your request and is ready for workflow editing.`;
+  document.getElementById('workflowSection').style.display = 'block';
+  document.getElementById('configureSection').style.display = 'none';
+  document.getElementById('launchSection').style.display = 'none';
+  document.getElementById('workflowTitle').textContent = currentAgentName + ' workflow';
+  renderWorkflow();
+  renderCatalog('');
+  toast('Agent generated');
+  setTimeout(() => document.getElementById('workflowSection').scrollIntoView({behavior:'smooth', block:'start'}), 60);
+}
+
+function renderWorkflow(){
+  const el = document.getElementById('workflowPipeline');
+  if (!el) return;
+  el.innerHTML = '';
+  workflowNodes.forEach((node, i) => {
+    if (i > 0){
+      const a = document.createElement('div');
+      a.className = 'arrow';
+      el.appendChild(a);
+    }
+    const n = document.createElement('div');
+    n.className = 'pipe-node';
+    const nodeMeta = node.toolAction ? `${node.type} · ${node.executionMode || 'Tool call'}` : node.type;
+    const nodeSystem = node.targetSystem ? `<span style="display:block;margin-top:4px;color:var(--muted)">${node.targetSystem}</span><span style="display:block;margin-top:2px;color:var(--muted)">${node.toolAction || ''}</span>` : '';
+    n.innerHTML = `
+      <button class="remove" onclick="removeNode('${node.id}')">×</button>
+      <div class="iconbox">${node.icon}</div>
+      <strong>${node.name}</strong>
+      <span>${nodeMeta}</span>
+      ${nodeSystem}
+    `;
+    el.appendChild(n);
+  });
+  const add = document.createElement('div');
+  add.className = 'add-node';
+  add.textContent = '+';
+  add.onclick = () => openMicroAgentModal();
+  if (workflowNodes.length){
+    const a = document.createElement('div');
+    a.className = 'arrow';
+    el.appendChild(a);
+  }
+  el.appendChild(add);
+  renderSummary();
+  renderModelSelect();
+}
+
+function renderCatalog(filter=''){
+  const list = document.getElementById('catalogList');
+  if (!list) return;
+  list.innerHTML = '';
+  let last = '';
+  microAgentCatalog
+    .filter(x => !filter || x.name.toLowerCase().includes(filter.toLowerCase()) || x.desc.toLowerCase().includes(filter.toLowerCase()))
+    .forEach(item => {
+      if (item.cat !== last){
+        last = item.cat;
+        const cat = document.createElement('div');
+        cat.className = 'catalog-cat';
+        cat.textContent = item.cat;
+        list.appendChild(cat);
+      }
+      const row = document.createElement('div');
+      row.className = 'catalog-item';
+      row.innerHTML = `
+        <div class="iconbox" style="width:34px;height:34px;font-size:16px;border-radius:10px">${item.icon}</div>
+        <div>
+          <h5>${item.name}</h5>
+          <p>${item.desc}</p>
+        </div>
+        <button class="plus" onclick="addFromCatalog('${item.id}')">+</button>
+      `;
+      list.appendChild(row);
+    });
+}
+
+function addFromCatalog(id){
+  const item = microAgentCatalog.find(x => x.id === id);
+  if (!item) return;
+  if (workflowNodes.some(x => x.id === id)){
+    toast('Micro-agent already in workflow');
+    return;
+  }
+  workflowNodes.push({ id:item.id, icon:item.icon, name:item.name, type:item.cat.toUpperCase().split(' ')[0] });
+  renderWorkflow();
+  toast(`Added ${item.name}`);
+}
+
+function removeNode(id){
+  workflowNodes = workflowNodes.filter(x => x.id !== id);
+  renderWorkflow();
+  toast('Removed micro-agent');
+}
+
+function addBlankNode(){
+  openMicroAgentModal();
+}
+
+function openMicroAgentModal(){
+  const defaults = {
+    microName: 'Task Router',
+    microType: 'ROUTING',
+    microExecutionMode: 'Tool call',
+    microTargetSystem: 'Routing Orchestrator API',
+    microToolAction: 'POST /v1/routes/resolve',
+    microInputContract: 'case_id, patient_id, urgency_signals, payer_class, routing_context',
+    microOutcome: 'Resolve the next-best queue, owner, and escalation path for the task.'
+  };
+  Object.entries(defaults).forEach(([id, value]) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (el.tagName === 'SELECT') el.value = value;
+    else el.value = value;
+  });
+  document.getElementById('microAgentModal').classList.add('active');
+}
+
+function closeMicroAgentModal(){
+  document.getElementById('microAgentModal').classList.remove('active');
+}
+
+function createConfiguredMicroAgent(){
+  const cleanName = document.getElementById('microName').value.trim();
+  const type = document.getElementById('microType').value.trim().toUpperCase() || 'ACTION';
+  const executionMode = document.getElementById('microExecutionMode').value.trim();
+  const toolAction = document.getElementById('microToolAction').value.trim();
+  const targetSystem = document.getElementById('microTargetSystem').value.trim();
+  const inputContract = document.getElementById('microInputContract').value.trim();
+  const outcome = document.getElementById('microOutcome').value.trim();
+  if (!cleanName || !toolAction || !targetSystem){
+    toast('Name, action, and target system are required');
+    return;
+  }
+  const node = {
+    id:'custom-' + Date.now(),
+    icon:'⚙️',
+    name:cleanName,
+    type:type,
+    executionMode:executionMode,
+    toolAction:toolAction,
+    targetSystem:targetSystem,
+    inputContract:inputContract,
+    outcome:outcome
+  };
+  workflowNodes.push(node);
+  closeMicroAgentModal();
+  renderWorkflow();
+  addLogLine('INFO','micro-agent-builder',`Configured ${cleanName} for ${toolAction} on ${targetSystem}`);
+  toast('Configured micro-agent added');
+}
+
+function showConfigurePage(){
+  document.getElementById('configureSection').style.display = 'block';
+  document.getElementById('launchSection').style.display = 'none';
+  renderConnectors();
+  renderModelSelect();
+  setTimeout(() => document.getElementById('configureSection').scrollIntoView({behavior:'smooth', block:'start'}), 60);
+}
+
+function renderConnectors(){
+  const grid = document.getElementById('connectorGrid');
+  grid.innerHTML = connectors.map(c => `
+    <div class="connector ${connectedSources.has(c.id) ? 'connected' : ''}" onclick="toggleConnector('${c.id}')">
+      <div class="iconbox">${c.icon}</div>
+      <h4>${c.name}</h4>
+      <p>${c.type}</p>
+    </div>
+  `).join('');
+  renderSummary();
+  renderModelSelect();
+}
+
+function toggleConnector(id){
+  if (connectedSources.has(id)) connectedSources.delete(id);
+  else connectedSources.add(id);
+  renderConnectors();
+}
+
+function autoConnect(){
+  ['epic','fhir','vault','crm','messaging','warehouse'].forEach(x => connectedSources.add(x));
+  renderConnectors();
+  toast('Example connectors connected');
+}
+
+function renderSummary(){
+  const name = document.getElementById('summaryAgentName');
+  const desc = document.getElementById('summaryAgentDesc');
+  if (!name || !desc) return;
+  name.textContent = currentAgentName;
+  desc.textContent = currentAgentDesc;
+  document.getElementById('microCount').textContent = workflowNodes.length;
+  document.getElementById('connectorCount').textContent = connectedSources.size;
+  document.getElementById('slmTag').textContent = `Model: ${getModelLabel(selectedModel)}`;
+  document.getElementById('summaryPipeline').innerHTML = workflowNodes.map((n, i) => `
+    ${i ? '<span class="arrmini">→</span>' : ''}
+    <div class="pn"><div class="iconbox">${n.icon}</div>${n.name}${n.toolAction ? `<div style="margin-top:4px;font-size:10px;color:var(--muted)">${n.toolAction}</div>` : ''}</div>
+  `).join('');
+}
+
+function getAllModelOptions(){
+  return [...frontierModels, ...createdSLMOptions];
+}
+
+function getModelLabel(value){
+  const match = getAllModelOptions().find(x => x.value === value);
+  return match ? match.label : value;
+}
+
+function renderModelSelect(){
+  const select = document.getElementById('primaryModel');
+  if (!select) return;
+  const groups = {};
+  getAllModelOptions().forEach(model => {
+    groups[model.group] = groups[model.group] || [];
+    groups[model.group].push(model);
+  });
+  select.innerHTML = Object.entries(groups).map(([group, models]) => `
+    <optgroup label="${group}">
+      ${models.map(model => `<option value="${model.value}" ${model.value === selectedModel ? 'selected' : ''}>${model.label}</option>`).join('')}
+    </optgroup>
+  `).join('');
+  const pill = document.getElementById('modelSelectionPill');
+  if (pill) pill.textContent = `Using ${getModelLabel(selectedModel)}`;
+}
+
+function handleModelSelection(value){
+  selectedModel = value || selectedModel;
+  renderModelSelect();
+  renderSummary();
+  addLogLine('INFO','model-router',`Bound ${getModelLabel(selectedModel)} to ${currentAgentName}`);
+}
+
+function openModelStudioFromBuild(){
+  lastBuildSubsection = document.getElementById('launchSection').style.display === 'block' ? 'launch' : (document.getElementById('configureSection').style.display === 'block' ? 'configure' : 'workflow');
+  returnSectionAfterModels = 'build';
+  showSection('models');
+}
+
+function backFromModelStudio(){
+  showSection('build', true);
+  document.getElementById('workflowSection').style.display = 'block';
+  document.getElementById('configureSection').style.display = lastBuildSubsection === 'configure' || lastBuildSubsection === 'launch' ? 'block' : 'none';
+  document.getElementById('launchSection').style.display = lastBuildSubsection === 'launch' ? 'block' : 'none';
+  const targetId = lastBuildSubsection === 'launch' ? 'launchSection' : (lastBuildSubsection === 'configure' ? 'configureSection' : 'workflowSection');
+  setTimeout(() => {
+    const target = document.getElementById(targetId);
+    if (target) target.scrollIntoView({behavior:'smooth', block:'start'});
+  }, 60);
+}
+
+function showLaunchPage(){
+  document.getElementById('launchSection').style.display = 'block';
+  renderSummary();
+  resetExecution();
+  setTimeout(() => document.getElementById('launchSection').scrollIntoView({behavior:'smooth', block:'start'}), 60);
+}
+
+function resetExecution(){
+  if (execInterval) clearInterval(execInterval);
+  execInterval = null; execCount = 0; hitlShown = false;
+  document.getElementById('launchBtns').style.display = 'flex';
+  document.getElementById('launchBtn').disabled = false;
+  document.getElementById('launchBtn').textContent = '🚀 Launch Agent';
+  document.getElementById('launchedBanner').style.display = 'none';
+  document.getElementById('execView').style.display = 'none';
+  document.getElementById('hitlPanel').style.display = 'none';
+  document.getElementById('obsTasks').textContent = '0';
+  document.getElementById('obsAccuracy').textContent = '—';
+  document.getElementById('obsHiTL').textContent = '0';
+  document.getElementById('obsLatency').textContent = '—';
+  document.getElementById('obsBar').style.width = '0%';
+  document.getElementById('obsLabel').textContent = 'Starting...';
+  document.getElementById('liveLearning').innerHTML = '<div class="learn-item"><div>⏳</div><p>Waiting for the first execution events...</p></div>';
+  document.getElementById('hashChain').innerHTML = '<div style="color:var(--muted)">Kafka topic trase.runtime.audit is live. No events committed yet.</div>';
+  document.getElementById('logStream').innerHTML = '<div class="logline"><span class="t">—</span><span class="info">INFO</span><span>Awaiting launch...</span></div>';
+  document.getElementById('toolRuntimeStatus').textContent = `Waiting to launch with ${getModelLabel(selectedModel)}.`;
+  document.getElementById('toolLastDecision').textContent = 'No decision yet.';
+  document.getElementById('toolPolicyCheck').textContent = 'No policy events yet.';
+  document.getElementById('toolConnectorActivity').textContent = 'No connector activity yet.';
+}
+
+const auditMessages = [
+  ['INFO','ehr-reader','Connected to Epic FHIR R4 endpoint'],
+  ['INFO','ehr-reader','Fetched 14 new workflow items'],
+  ['INFO','classifier','Loaded specialized language model'],
+  ['INFO','classifier','Classified LOW×9 MED×4 HIGH×1'],
+  ['INFO','policy','Applied PHI masking and outbound guardrails'],
+  ['WARN','hitl','HIGH_RISK threshold triggered · checkpoint opened'],
+];
+
+function addLogLine(level, src, msg){
+  const stream = document.getElementById('logStream');
+  const time = new Date().toTimeString().slice(0,8);
+  const cls = level === 'OK' ? 'ok' : level === 'WARN' ? 'warn' : 'info';
+  const line = document.createElement('div');
+  line.className = 'logline';
+  line.innerHTML = `<span class="t">${time}</span><span class="${cls}">${level}</span><span>${src} · ${msg}</span>`;
+  stream.prepend(line);
+  if (stream.children.length > 40) stream.removeChild(stream.lastChild);
+}
+
+function addHashBlock(source = 'runtime', event = 'event committed'){
+  const chain = document.getElementById('hashChain');
+  const partition = Math.floor(Math.random() * 3);
+  const offset = 180240 + Math.floor(Math.random() * 9000);
+  const row = document.createElement('div');
+  row.className = 'hashrow';
+  row.innerHTML = `<span style="color:var(--muted)">trase.runtime.audit</span><span class="v">partition:${partition}</span><span style="color:var(--muted)">offset:${offset}</span><span class="v">${source} · ${event}</span><span style="color:var(--green)">committed</span>`;
+  chain.prepend(row);
+  if (chain.children.length > 7) chain.removeChild(chain.lastChild);
+}
+
+function addLiveLearning(icon, text, badgeClass, label){
+  const wrap = document.getElementById('liveLearning');
+  if (wrap.textContent.includes('Waiting for the first execution events')) wrap.innerHTML = '';
+  const div = document.createElement('div');
+  div.className = 'learn-item';
+  div.innerHTML = `<div>${icon}</div><p>${text}</p><div class="badge ${badgeClass}">${label}</div>`;
+  wrap.prepend(div);
+  if (wrap.children.length > 6) wrap.removeChild(wrap.lastChild);
+}
+
+function launchExecution(){
+  document.getElementById('launchBtn').disabled = true;
+  document.getElementById('launchBtn').textContent = 'Launching...';
+  setTimeout(() => {
+    document.getElementById('launchBtns').style.display = 'none';
+    document.getElementById('launchedBanner').style.display = 'block';
+    document.getElementById('execView').style.display = 'grid';
+    toast('Agent launched');
+    startExecution();
+  }, 900);
+}
+
+function startExecution(){
+  execCount = 0;
+  let lineIdx = 0;
+  execInterval = setInterval(() => {
+    execCount++;
+    document.getElementById('obsTasks').textContent = String(execCount * 14);
+    document.getElementById('obsAccuracy').textContent = (91 + Math.random()*4).toFixed(1) + '%';
+    document.getElementById('obsLatency').textContent = (2.8 + Math.random()*1.4).toFixed(1) + 's';
+    document.getElementById('obsBar').style.width = Math.min(execCount * 14, 72) + '%';
+    document.getElementById('obsLabel').textContent = `${Math.min(execCount * 14, 72)}% throughput · governed runtime active`;
+
+    if (lineIdx < auditMessages.length){
+      const [l,s,m] = auditMessages[lineIdx++];
+      addLogLine(l,s,m);
+    }
+
+    if (execCount === 1){
+      document.getElementById('toolRuntimeStatus').textContent = 'Running.';
+      document.getElementById('toolConnectorActivity').textContent = 'Epic EHR + FHIR queried.';
+      document.getElementById('toolRuntimeStatus').textContent = storyAuditMessages[0];
+      addHashBlock('model-router', 'model binding committed');
+    }
+    if (execCount === 2){
+      document.getElementById('toolLastDecision').textContent = 'Routine and sensitive items separated.';
+      document.getElementById('toolRuntimeStatus').textContent = 'Workflow assembled and executing.';
+      addLiveLearning('🤖','Classifier shared confidence scores with Router','a2a','A→A');
+      addHashBlock('classifier', 'routing signal committed');
+    }
+    if (execCount === 3){
+      document.getElementById('toolPolicyCheck').textContent = 'PHI masking and outbound policy checks passed.';
+      document.getElementById('toolRuntimeStatus').textContent = 'Governance checks passing.';
+      addLiveLearning('📈','Approved traces queued for distillation dataset','rlhf','Trace');
+      addHashBlock('policy', 'policy outcome committed');
+    }
+
+    if (execCount === 4 && !hitlShown){
+      hitlShown = true;
+      clearInterval(execInterval);
+      execInterval = null;
+      document.getElementById('obsHiTL').textContent = '1';
+      document.getElementById('hitlPanel').style.display = 'block';
+      document.getElementById('toolRuntimeStatus').textContent = 'Checkpoint opened for human review.';
+      document.getElementById('toolLastDecision').textContent = 'High-risk action proposed, awaiting human.';
+      document.getElementById('toolPolicyCheck').textContent = 'Checkpoint policy triggered.';
+      addLogLine('WARN','runtime','Execution paused at mandatory human checkpoint');
+      addLiveLearning('👩‍⚕️','Human review request opened for high-risk action','h2a','H→A');
+    }
+  }, 1300);
+}
+
+function approveHiTL(){
+  document.getElementById('hitlPanel').style.display = 'none';
+  document.getElementById('toolRuntimeStatus').textContent = 'Paused — approved, ready to resume.';
+  document.getElementById('toolLastDecision').textContent = 'Reviewer approved checkpoint.';
+  addLogLine('OK','hitl','Checkpoint approved by reviewer');
+  addHashBlock('hitl', 'approval committed');
+  addLiveLearning('👩‍⚕️','Approved action added as positive example for next fine-tune','h2a','H→A');
+  toast('HiTL checkpoint approved');
+}
+
+function denyHiTL(){
+  document.getElementById('hitlPanel').style.display = 'none';
+  document.getElementById('toolRuntimeStatus').textContent = 'Paused — manual control.';
+  document.getElementById('toolLastDecision').textContent = 'Reviewer overrode action.';
+  addLogLine('WARN','hitl','Action overridden — manual control taken');
+  addHashBlock('hitl', 'override committed');
+  addLiveLearning('👩‍⚕️','Override recorded as negative example for RLHF','h2a','H→A');
+  toast('Action overridden');
+}
+
+function launchAgent(type){
+  if (type === 'inbox'){
+    currentAgentName = 'Clinical Inbox Triage Agent';
+    currentAgentDesc = 'Reads Epic clinical inbox, classifies urgency, routes tasks, and flags high-risk items for physician review.';
+  } else if (type === 'acquisition'){
+    currentAgentName = 'Acquisition Oversight Agent';
+    currentAgentDesc = 'Monitors contract modifications, spend anomalies, and federal procurement signals with governed escalation.';
+  } else {
+    currentAgentName = 'Prescription Refill Agent';
+    currentAgentDesc = 'Coordinates refill eligibility, formulary checks, pre-auth generation, and pharmacy routing with full traceability.';
+  }
+  showSection('build');
+  document.getElementById('generatedCard').classList.add('active');
+  document.getElementById('generatedText').textContent = `${currentAgentName} opened from the marketplace and is ready to launch or edit.`;
+  document.getElementById('workflowSection').style.display = 'none';
+  document.getElementById('configureSection').style.display = 'none';
+  document.getElementById('launchSection').style.display = 'block';
+  renderSummary();
+  setTimeout(animateWorkflowNarrative, 800);
+  resetExecution();
+}
+
+
+function revealOnScroll(){
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+}
+
+function animateWorkflowNarrative(){}
+
+const storyAuditMessages = [
+  'Marketplace agent selected',
+  'Workflow assembled from reusable micro-agents',
+  'Governance inherited from runtime',
+  'Checkpoint opened for human review'
+];
+
+
+let usedCategory = 'Current Workflow';
+
+function setUsedCategory(category, el){
+  usedCategory = category;
+  document.querySelectorAll('.used-cat').forEach(x => x.classList.remove('active'));
+  if (el) el.classList.add('active');
+  renderUsedMicroAgents();
+}
+
+function openUsedMicroAgents(){
+  document.getElementById('usedMicroModal').classList.add('active');
+  usedCategory = 'Current Workflow';
+  document.getElementById('usedSearch').value = '';
+  document.querySelectorAll('.used-cat').forEach(x => x.classList.remove('active'));
+  const first = document.querySelector('.used-cat[data-cat="Current Workflow"]');
+  if (first) first.classList.add('active');
+  renderUsedMicroAgents();
+}
+
+function closeUsedMicroAgents(){
+  document.getElementById('usedMicroModal').classList.remove('active');
+}
+
+function renderUsedMicroAgents(){
+  const q = (document.getElementById('usedSearch')?.value || '').toLowerCase().trim();
+  const wrap = document.getElementById('usedMicroList');
+  const title = document.getElementById('usedTitle');
+  const subtitle = document.getElementById('usedSubtitle');
+  const count = document.getElementById('usedCount');
+
+  let items = [];
+  if (usedCategory === 'Current Workflow'){
+    items = workflowNodes.map(node => {
+      const item = microAgentCatalog.find(x => x.id === node.id);
+      return {
+        id: node.id,
+        icon: node.icon,
+        name: node.name,
+        desc: item ? item.desc : 'Custom workflow node',
+        cat: item ? item.cat : node.type,
+        inWorkflow: true
+      };
+    });
+    subtitle.textContent = 'Micro-agents currently assembled into this agent.';
+  } else {
+    items = microAgentCatalog
+      .filter(x => x.cat === usedCategory)
+      .map(x => ({
+        id: x.id,
+        icon: x.icon,
+        name: x.name,
+        desc: x.desc,
+        cat: x.cat,
+        inWorkflow: workflowNodes.some(n => n.id === x.id)
+      }));
+    subtitle.textContent = 'Browse reusable micro-agents from the Trase OS catalog.';
+  }
+
+  if (q){
+    items = items.filter(x =>
+      x.name.toLowerCase().includes(q) ||
+      x.desc.toLowerCase().includes(q) ||
+      x.cat.toLowerCase().includes(q)
+    );
+  }
+
+  title.textContent = usedCategory;
+  count.textContent = `${items.length} shown`;
+
+  if (!items.length){
+    wrap.innerHTML = '<div class="used-empty">No micro-agents match this view.</div>';
+    return;
+  }
+
+  wrap.innerHTML = items.map(item => `
+    <div class="used-item">
+      <div class="iconbox" style="width:40px;height:40px;font-size:18px;border-radius:12px">${item.icon}</div>
+      <div>
+        <h5>${item.name}</h5>
+        <p>${item.desc}</p>
+        <div class="meta">
+          <span class="pill">${item.cat}</span>
+          ${item.inWorkflow ? '<span class="pill">In workflow</span>' : '<span class="pill">Available</span>'}
+        </div>
+      </div>
+      ${
+        item.inWorkflow
+          ? `<button class="mini-btn" onclick="highlightWorkflowNode('${item.id}')">View</button>`
+          : `<button class="mini-btn" onclick="addCatalogItemToWorkflow('${item.id}')">Add</button>`
+      }
+    </div>
+  `).join('');
+}
+
+function highlightWorkflowNode(id){
+  closeUsedMicroAgents();
+  showSection('build');
+  document.getElementById('workflowSection').style.display = 'block';
+  setTimeout(() => {
+    document.getElementById('workflowSection').scrollIntoView({behavior:'smooth', block:'start'});
+    document.querySelectorAll('#workflowPipeline .pipe-node').forEach(node => node.classList.remove('active'));
+    const idx = workflowNodes.findIndex(x => x.id === id);
+    const target = document.querySelectorAll('#workflowPipeline .pipe-node')[idx];
+    if (target){
+      target.classList.add('active');
+      setTimeout(() => target.classList.remove('active'), 1400);
+    }
+  }, 120);
+}
+
+function addCatalogItemToWorkflow(id){
+  const item = microAgentCatalog.find(x => x.id === id);
+  if (!item) return;
+  if (workflowNodes.some(x => x.id === id)){
+    toast('Micro-agent already in workflow');
+    return;
+  }
+  workflowNodes.push({ id:item.id, icon:item.icon, name:item.name, type:item.cat.toUpperCase().split(' ')[0] });
+  renderWorkflow();
+  renderUsedMicroAgents();
+  toast(item.name + ' added to workflow');
+}
+
+const distillProfiles = {
+  'duke-referrals-sample-v2': {
+    tokens:'1.6M', demos:'24k', cost:'31%', latency:'22%', accuracy:'+3.6', name:'duke-referrals-sample-v2'
+  },
+  'rx-refill-sample-v4': {
+    tokens:'2.1M', demos:'31k', cost:'28%', latency:'18%', accuracy:'+4.1', name:'rx-refill-sample-v4'
+  },
+  'inbox-triage-sample-v3': {
+    tokens:'1.2M', demos:'19k', cost:'35%', latency:'26%', accuracy:'+2.9', name:'inbox-triage-sample-v3'
+  },
+  'contract-monitor-sample-v1': {
+    tokens:'980k', demos:'12k', cost:'24%', latency:'14%', accuracy:'+5.0', name:'contract-monitor-sample-v1'
+  }
+};
+const finetuneProfiles = {
+  'files://duke-review-overrides-v1.jsonl': {examples:'8,420', features:'11', gain:'+4.8'},
+  'files://referral-routing-feedback-v2.parquet': {examples:'12,180', features:'14', gain:'+5.2'},
+  'files://rx-refill-approved-actions-v3.jsonl': {examples:'9,060', features:'10', gain:'+4.1'}
+};
+let currentDistillGoal = 'cost';
+let slmState = {distilled:false, finetuned:false, quantized:false};
+function slmTime(){ return new Date().toTimeString().slice(0,8); }
+function syncSlmSelections(){
+  const dataset = document.getElementById('distillDataset')?.value;
+  const adapter = document.getElementById('adapterMethod')?.value;
+  const rank = document.getElementById('peftRank')?.value;
+  const epochs = document.getElementById('ftEpochs')?.value;
+  const file = document.getElementById('finetuneFile')?.value;
+  const datasetEl = document.getElementById('slmSelectionDataset');
+  const goalEl = document.getElementById('slmSelectionGoal');
+  const tuneEl = document.getElementById('slmSelectionTune');
+  if (datasetEl && dataset) datasetEl.textContent = `Dataset: approved_traces://${dataset}`;
+  if (goalEl) goalEl.textContent = `Objective: ${currentDistillGoal} optimization`;
+  if (tuneEl && file && adapter && rank && epochs) tuneEl.textContent = `Fine-tune: ${file} · ${adapter} r${rank} · ${epochs} epochs`;
+}
+function appendSlmLog(level, msg){
+  const log = document.getElementById('slmRunLog');
+  if (!log) return;
+  const cls = level === 'OK' ? 'ok' : level === 'WARN' ? 'warn' : 'info';
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.innerHTML = `<span class="time">${slmTime()}</span><span class="${cls}">${level}</span><span>${msg}</span>`;
+  log.prepend(row);
+  if (log.children.length > 24) log.removeChild(log.lastChild);
+}
+function updateSlmPill(text){ const el=document.getElementById('slmStatePill'); if(el) el.textContent=text; }
+function previewDistillDataset(){
+  const ds = document.getElementById('distillDataset')?.value;
+  const p = distillProfiles[ds]; if (!p) return;
+  const goal = currentDistillGoal;
+  const third = goal === 'cost' ? `${p.cost}` : goal === 'latency' ? `${p.latency}` : `${p.accuracy}`;
+  const thirdLabel = goal === 'cost' ? 'Projected cost drop' : goal === 'latency' ? 'Projected latency drop' : 'Projected quality lift';
+  document.getElementById('distillPreviewTiles').innerHTML = `
+    <div class="metric-tile"><strong>${p.tokens}</strong><span>Eligible tokens</span></div>
+    <div class="metric-tile"><strong>${p.demos}</strong><span>Approved demonstrations</span></div>
+    <div class="metric-tile"><strong>${third}</strong><span>${thirdLabel}</span></div>`;
+  document.getElementById('distillSummary').innerHTML = `Using <strong style="color:var(--text)">approved_traces://${p.name}</strong>. Current target is <strong style="color:var(--text)">${goal}</strong>, which prioritizes ${goal === 'cost' ? 'lower training spend and efficient inference' : goal === 'latency' ? 'smaller runtime shape and faster inference' : 'higher teacher agreement and broader retained signal'} during student-model generation.`;
+  syncSlmSelections();
+  appendSlmLog('INFO', `Selected source dataset approved_traces://${p.name}.`);
+}
+function setDistillGoal(goal, el){
+  currentDistillGoal = goal;
+  document.querySelectorAll('.toggle-chip').forEach(x => x.classList.remove('active'));
+  if (el) el.classList.add('active');
+  previewDistillDataset();
+  syncSlmSelections();
+  appendSlmLog('INFO', `Optimization target set to ${goal}.`);
+}
+function previewFineTuneFile(){
+  const file = document.getElementById('finetuneFile')?.value;
+  const prof = finetuneProfiles[file]; if (!prof) return;
+  document.getElementById('finetunePreviewTiles').innerHTML = `
+    <div class="metric-tile"><strong>${prof.examples}</strong><span>Examples loaded</span></div>
+    <div class="metric-tile"><strong>${prof.features}</strong><span>Schema features</span></div>
+    <div class="metric-tile"><strong>${prof.gain}</strong><span>Projected quality gain</span></div>`;
+  document.getElementById('finetuneSummary').innerHTML = `Training file <strong style="color:var(--text)">${file}</strong> will be merged with the student dataset and trained with <strong style="color:var(--text)">${document.getElementById('adapterMethod').value} rank ${document.getElementById('peftRank').value}</strong> using parameter-efficient fine-tuning.`;
+  syncSlmSelections();
+  appendSlmLog('INFO', `Loaded fine-tune file ${file}.`);
+}
+function runDistillation(){
+  const ds = document.getElementById('distillDataset').value;
+  const base = document.getElementById('studentBase').value;
+  const p = distillProfiles[ds];
+  updateSlmPill('Building student model');
+  appendSlmLog('INFO', `Starting student-model build from approved_traces://${p.name} into ${base}.`);
+  appendSlmLog('INFO', `Applying ${currentDistillGoal} optimization policy to student-model generation.`);
+  setTimeout(()=>appendSlmLog('INFO', 'Filtering approved traces and removing sensitive identifiers.'), 300);
+  setTimeout(()=>appendSlmLog('INFO', 'Generating compact transfer examples for student-model training.'), 900);
+  setTimeout(()=>{
+    slmState.distilled = true;
+    document.getElementById('slmStateDistill').textContent = `Student model dataset built from approved_traces://${p.name} with ${currentDistillGoal} optimization applied.`;
+    updateSlmPill('Student model ready');
+    appendSlmLog('OK', `Student-model build complete. Output dataset: datasets://${p.name}-${currentDistillGoal}-distilled`);
+  }, 1700);
+}
+function runFineTune(){
+  if (!slmState.distilled){ appendSlmLog('WARN', 'Run distillation first so the student dataset exists.'); toast('Run distillation first'); return; }
+  const file = document.getElementById('finetuneFile').value;
+  const method = document.getElementById('adapterMethod').value;
+  const rank = document.getElementById('peftRank').value;
+  const epochs = document.getElementById('ftEpochs').value;
+  updateSlmPill('Fine-tuning');
+  syncSlmSelections();
+  appendSlmLog('INFO', `Starting ${method} fine-tune using ${file}.`);
+  appendSlmLog('INFO', `Initializing parameter-efficient adapters with rank ${rank} for ${epochs} epochs.`);
+  setTimeout(()=>appendSlmLog('INFO', 'Merging student dataset with selected training file.'), 400);
+  setTimeout(()=>appendSlmLog('INFO', 'Applying adapter updates to attention and projection layers.'), 1100);
+  setTimeout(()=>{
+    slmState.finetuned = true;
+    document.getElementById('slmStateFineTune').textContent = `Fine-tuning completed using ${file}. Adapter checkpoint ready for quantization.`;
+    updateSlmPill('Fine-tuned');
+    appendSlmLog('OK', `Fine-tuning complete. Adapter artifact: checkpoints://student-${currentDistillGoal}-${method.toLowerCase()}-r${rank}`);
+  }, 2100);
+}
+function runQuantization(){
+  if (!slmState.finetuned){ appendSlmLog('WARN', 'Run fine-tuning first so a checkpoint exists to quantize.'); toast('Run fine-tuning first'); return; }
+  updateSlmPill('Quantizing');
+  appendSlmLog('INFO', 'Starting AWQ INT4 quantization on fine-tuned checkpoint.');
+  setTimeout(()=>appendSlmLog('INFO', 'Running calibration set and preserving logits on held-out evals.'), 700);
+  setTimeout(()=>{
+    slmState.quantized = true;
+    const artifactName = `duke-clinical-mini-${currentDistillGoal}-tuned-q4`;
+    document.getElementById('artifactName').textContent = artifactName;
+    document.getElementById('artifactPath').textContent = `registry://models/${artifactName}`;
+    document.getElementById('artifactLineage').textContent = `approved traces → ${currentDistillGoal} build → ${document.getElementById('adapterMethod').value} fine-tune → awq-int4`;
+    document.getElementById('artifactCard').classList.add('active');
+    document.getElementById('artifactSize').textContent = currentDistillGoal === 'latency' ? '1.3 GB' : currentDistillGoal === 'cost' ? '1.5 GB' : '1.7 GB';
+    document.getElementById('artifactLatency').textContent = currentDistillGoal === 'latency' ? '128 ms' : currentDistillGoal === 'cost' ? '154 ms' : '171 ms';
+    document.getElementById('artifactQuality').textContent = currentDistillGoal === 'accuracy' ? '94.8' : '92.9';
+    document.getElementById('slmStateQuant').textContent = `Quantized runtime artifact created and ready for registry publish as ${artifactName}.`;
+    updateSlmPill('Quantized');
+    appendSlmLog('OK', `Quantization complete. Runtime artifact ready: registry://models/${artifactName}`);
+  }, 1800);
+}
+function publishModelArtifact(){
+  if (!slmState.quantized){ appendSlmLog('WARN', 'Quantize the model before publishing the artifact.'); toast('Quantize before publishing'); return; }
+  updateSlmPill('Published');
+  const publishedName = document.getElementById('artifactName').textContent;
+  const publishedLabel = publishedName.split('-').map(part => part.charAt(0).toUpperCase() + part.slice(1)).join(' ');
+  const existingIndex = createdSLMOptions.findIndex(x => x.value === publishedName);
+  if (existingIndex === -1) {
+    createdSLMOptions.unshift({
+      value: publishedName,
+      label: publishedLabel,
+      group: 'Created SLMs'
+    });
+  } else {
+    const existing = createdSLMOptions.splice(existingIndex, 1)[0];
+    createdSLMOptions.unshift(existing);
+  }
+  appendSlmLog('OK', `Published ${publishedName} to the governed registry.`);
+  syncSlmSelections();
+  selectedModel = publishedName;
+  renderModelSelect();
+  handleModelSelection(publishedName);
+  if (document.getElementById('configureSection').style.display === 'block') {
+    const select = document.getElementById('primaryModel');
+    if (select) select.value = publishedName;
+  }
+  toast(`${publishedLabel} published and added to agent builder`);
+}
+
+
+
+document.addEventListener('DOMContentLoaded', () => {
+  revealOnScroll();
+  renderAgentList();
+  renderCatalog('');
+  renderConnectors();
+  renderModelSelect();
+  renderSummary();
+  document.getElementById('usedMicroModal').addEventListener('click', (e) => {
+    if (e.target.id === 'usedMicroModal') closeUsedMicroAgents();
+  });
+  document.getElementById('microAgentModal').addEventListener('click', (e) => {
+    if (e.target.id === 'microAgentModal') closeMicroAgentModal();
+  });
+});
+</script>
+
+</body>
+</html>
